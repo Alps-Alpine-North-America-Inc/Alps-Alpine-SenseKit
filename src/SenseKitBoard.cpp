@@ -12,25 +12,364 @@
 */
 
 /*
- 
+
 Copyright (c) 2026 Alps Alpine North America, Inc.
- 
+
 This software is provided by Alps Alpine North America, Inc. ("Alps Alpine") and is being licensed, not sold. Licensee acknowledges that the Software contains copyrighted material.
 Redistribution and use in source and binary forms, with or without modification, are permitted, provided that the following conditions are met:
- 
+
 1. Redistribution of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution. These terms are subject to modification at any time and without notice. User is responsible to check this webpage to confirm the latest version.
 3. Neither the name of Alps Alpine nor the names of other contributors to this software may be used to endorse or promote products derived from this software without specific written permission.
 4. This software, including modifications and/or derivative works of this software must only be used in conjunction with devices by or for Alps Alpine.
 5. This software, including modifications and/or derivative works of this software must be only used on hardware that contains at least one Alps Alpine component or device.
 6. Redistribution and use of this software other than as permitted under this license is null and void and will automatically terminate your rights under this license.
- 
-Alps Alpine does not grant any express or implied right to Licensee under any patents, copyrights, trademarks, trade secret or any other intellectual property or proprietary right.  
- 
+
+Alps Alpine does not grant any express or implied right to Licensee under any patents, copyrights, trademarks, trade secret or any other intellectual property or proprietary right.
+
 THIS SOFTWARE IS PROVIDED BY ALPS ALPINE AND CONTRIBUTORS "AS IS" AND ANY EXPRESS, IMPLIED OR STATUTORY WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT OF THIRD PARTY INTELLECTUAL PROPERTY RIGHTS ARE DISCLAIMED TO THE FULLEST EXTENT PERMITTED BY LAW. IN NO EVENT SHALL ALPS ALPINE OR CONTRIBUTORS
 BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
 OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- 
+
 */
+
+
+#include "SenseKitBoard.h"
+#include "SenseKitProtocol.h"
+
+
+/**
+ * @brief public methods
+ *
+ */
+
+/**
+ * @brief constructor
+ *
+ */
+SenseKitBoard::SenseKitBoard(uint8_t i2cAddress, TwoWire& wire)
+    : _i2cAddress(i2cAddress),
+      _wire(&wire)
+{
+}
+
+/**
+ * @brief initializes the I2C bus used by this board
+ *
+ */
+void SenseKitBoard::begin(void) {
+    this->_wire->begin();
+
+#if defined(WIRE_HAS_TIMEOUT)
+    this->_wire->setWireTimeout();
+#endif /* WIRE_HAS_TIMEOUT */
+}
+
+/**
+ * @brief requests formatted data from the device and fills the provided buffer
+ *
+ * @param numOfBytesToRequest   number of bytes to request from the device
+ * @param buffer                buffer to fill with returned data
+ * @param bufferSize            size of buffer
+ * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
+ * @return true                 true if the request and read completed successfully
+ * @return false                false if the request or read fails
+ */
+bool SenseKitBoard::getFormattedData(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
+    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0)) {
+        return false;
+    }
+
+    *numOfBytesRead = 0;
+
+    const uint8_t payload[] = { RequestData, GetFormattedValues };
+
+    bool success = this->writeBytes(payload, sizeof(payload));
+
+    if (success == false) {
+        return false;
+    }
+
+    success = this->readBytes(numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
+
+    if (success == false) {
+        return false;
+    }
+
+    if (*numOfBytesRead != numOfBytesToRequest) {
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * @brief requests raw data from the device and fills the provided buffer
+ *
+ * @param numOfBytesToRequest   number of bytes to request from the device
+ * @param buffer                buffer to fill with returned data
+ * @param bufferSize            size of buffer
+ * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
+ * @return true                 true if the request and read completed successfully
+ * @return false                false if the request or read fails
+ */
+bool SenseKitBoard::getRawData(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
+    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0)) {
+        return false;
+    }
+
+    *numOfBytesRead = 0;
+
+    const uint8_t payload[] = { RequestData, GetRawValues };
+
+    bool success = this->writeBytes(payload, sizeof(payload));
+
+    if (success == false) {
+        return false;
+    }
+
+    success = this->readBytes(numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
+
+    if (success == false) {
+        return false;
+    }
+
+    if (*numOfBytesRead != numOfBytesToRequest) {
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * @brief requests the data ready byte from the device
+ *
+ * @param dataReadyByte     will be filled with the returned data ready byte
+ * @return true             true if the request and read completed successfully
+ * @return false            false if the request or read fails
+ */
+bool SenseKitBoard::getDataReady(uint8_t* dataReadyByte) {
+    if (dataReadyByte == nullptr) {
+        return false;
+    }
+
+    const uint8_t payload[] = { RequestData, GetDataReady };
+    uint8_t response[1];
+    size_t numOfBytesToRequest = 1;
+    size_t numOfBytesRead = 0;
+
+    bool success = this->writeBytes(payload, sizeof(payload));
+
+    if (success == false) {
+        return false;
+    }
+
+    success = this->readBytes(numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
+
+    if (success == false) {
+        return false;
+    }
+
+    if (numOfBytesRead != numOfBytesToRequest) {
+        return false;
+    }
+
+    *dataReadyByte = response[0];
+
+    return true;
+}
+
+/**
+ * @brief requests the firmware version from the device
+ *
+ * @param major     will be filled with the returned major version
+ * @param minor     will be filled with the returned minor version
+ * @return true     true if the request and read completed successfully
+ * @return false    false if the request or read fails
+ */
+bool SenseKitBoard::getVersion(uint8_t* major, uint8_t* minor) {
+    if ((major == nullptr) || (minor == nullptr)) {
+        return false;
+    }
+
+    const uint8_t payload[] = { RequestData, GetFirmwareVersion };
+    uint8_t response[2];
+    size_t numOfBytesToRequest = 2;
+    size_t numOfBytesRead = 0;
+
+    bool success = this->writeBytes(payload, sizeof(payload));
+
+    if (success == false) {
+        return false;
+    }
+
+    success = this->readBytes(numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
+
+    if (success == false) {
+        return false;
+    }
+
+    if (numOfBytesRead != numOfBytesToRequest) {
+        return false;
+    }
+
+    *major = response[0];
+    *minor = response[1];
+
+    return true;
+}
+
+/**
+ * @brief requests the device to enter DFU mode
+ *
+ * @return true     true if the request was written successfully
+ * @return false    false if the write fails
+ */
+bool SenseKitBoard::enterDFU(void) {
+    const uint8_t payload[] = { RequestOperation, EnterDFU };
+
+    bool success = this->writeBytes(payload, sizeof(payload));
+
+    return success;
+}
+
+/**
+ * @brief protected methods
+ *
+ */
+
+/**
+ * @brief performs who am i request to get the device ID of a Qwiic connect module
+ *
+ * @param deviceID      will be filled with the returned device ID
+ * @return true         true if successful
+ * @return false        false if it fails at any point
+ */
+bool SenseKitBoard::getDeviceID(uint8_t* deviceID) {
+    if (deviceID == nullptr) {
+        return false;
+    }
+
+    const uint8_t payload[] = { RequestData, WhoAmI };
+    uint8_t response[3];
+    size_t numOfBytesToRequest = 3;
+    size_t numOfBytesRead = 0;
+
+    bool success = this->writeBytes(payload, sizeof(payload));
+
+    if (success == false) {
+        return false;
+    }
+
+    success = this->readBytes(numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
+
+    if (success == false) {
+        return false;
+    }
+
+    if (numOfBytesRead != numOfBytesToRequest) {
+        return false;
+    }
+
+    if (response[0] == RequestData) {
+        if (response[1] == WhoAmI) {
+            *deviceID = response[2];
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
+ * @brief writes data to I2C device at address given in constructor
+ *
+ * @param buffer        uint8_t array of data to write
+ * @param bufferSize    length of data to write
+ * @return true         true if write was successful
+ * @return false        false if transmission was unsuccessful or written bytes does not equal length
+ */
+bool SenseKitBoard::writeBytes(const uint8_t* buffer, size_t bufferSize) {
+    if ((buffer == nullptr) || (bufferSize == 0)) {
+        return false;
+    }
+
+    this->_wire->beginTransmission(this->_i2cAddress);
+    size_t bytesWritten = this->_wire->write(buffer, bufferSize);
+    uint8_t status = this->_wire->endTransmission();
+
+    /* status will be 0 if the transmission was successful */
+    if (status != 0) {
+        return false;
+    }
+
+    /* check that all bytes were written successfully, if not then consider failed */
+    if (bytesWritten != bufferSize) {
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * @brief reads requested number of bytes from I2C device at address given in constructor
+ *
+ * @param numOfBytesToRequest   number of bytes to request to read from I2C device
+ * @param buffer                uint8_t array that will be filled with read data. should be at least size of numOfBytesToRequest
+ * @param bufferSize            size of buffer
+ * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
+ *
+ * @return true                 true if read completed successfully
+ * @return false                false if parameters are invalid, the request fails, a timeout occurs, or the expected number of bytes is not read
+ */
+bool SenseKitBoard::readBytes(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
+    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0) || (numOfBytesToRequest == 0)) {
+        return false;
+    }
+
+    *numOfBytesRead = 0;
+
+    if (numOfBytesToRequest > bufferSize) {
+        return false;
+    }
+
+#if defined(WIRE_HAS_TIMEOUT)
+    this->_wire->clearWireTimeoutFlag();
+#endif /* WIRE_HAS_TIMEOUT */
+
+    size_t bytesToRead = this->_wire->requestFrom(this->_i2cAddress, (int)numOfBytesToRequest);
+
+#if defined(WIRE_HAS_TIMEOUT)
+    if (bytesToRead == 0) {
+        if (this->_wire->getWireTimeoutFlag()) {
+            return false;
+        }
+    }
+#endif /* WIRE_HAS_TIMEOUT */
+
+    /* bytes to be read and bytes requested to be read are different so return failure */
+    if (bytesToRead != numOfBytesToRequest) {
+        return false;
+    }
+
+    if (bytesToRead > bufferSize) {
+        return false;
+    }
+
+    /* read data while it's available and fill into data array */
+    while (this->_wire->available() && (*numOfBytesRead < numOfBytesToRequest)) {
+        int byteRead = this->_wire->read();
+
+        /* check if no more bytes are available to be read */
+        if (byteRead < 0) {
+            break;
+        }
+
+        buffer[(*numOfBytesRead)++] = (uint8_t)byteRead;
+    }
+
+    /* return if the correct amount of data was read */
+    return (*numOfBytesRead == numOfBytesToRequest);
+}
