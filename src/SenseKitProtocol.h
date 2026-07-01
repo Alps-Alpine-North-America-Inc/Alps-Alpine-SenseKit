@@ -47,25 +47,25 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * @brief types of requests for I2C messages
  * 
  */
-constexpr uint8_t RequestData = 0x01;
-constexpr uint8_t RequestOperation = 0x02;
+constexpr uint8_t SenseKitProtocolRequestData      = 0x01;
+constexpr uint8_t SenseKitProtocolRequestOperation = 0x02;
 
 /**
  * @brief request data messages
  * 
  */
-constexpr uint8_t WhoAmI = 0x01;
-constexpr uint8_t GetFormattedValues = 0x02;
-constexpr uint8_t GetRawValues = 0x03;
-constexpr uint8_t GetDataReady = 0x04;
-constexpr uint8_t GetFirmwareVersion = 0x05;
+constexpr uint8_t SenseKitProtocolWhoAmI             = 0x01;
+constexpr uint8_t SenseKitProtocolGetFormattedValues = 0x02;
+constexpr uint8_t SenseKitProtocolGetRawValues       = 0x03;
+constexpr uint8_t SenseKitProtocolGetDataReady       = 0x04;
+constexpr uint8_t SenseKitProtocolGetFirmwareVersion = 0x05;
 
 /**
  * @brief request operation messages
  * 
  */
-constexpr uint8_t PerformCalibration = 0x01;
-constexpr uint8_t EnterDFU = 0xFF;
+constexpr uint8_t SenseKitProtocolPerformCalibration = 0x01;
+constexpr uint8_t SenseKitProtocolEnterDFU           = 0xFF;
 
 
 #endif /* SENSEKITPROTOCOL_H */

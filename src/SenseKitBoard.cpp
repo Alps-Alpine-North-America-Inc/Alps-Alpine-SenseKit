@@ -78,31 +78,7 @@ void SenseKitBoard::begin(void) {
  * @return false                false if the request or read fails
  */
 bool SenseKitBoard::getFormattedData(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
-    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0)) {
-        return false;
-    }
-
-    *numOfBytesRead = 0;
-
-    const uint8_t payload[] = { RequestData, GetFormattedValues };
-
-    bool success = this->writeBytes(payload, sizeof(payload));
-
-    if (success == false) {
-        return false;
-    }
-
-    success = this->readBytes(numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
-
-    if (success == false) {
-        return false;
-    }
-
-    if (*numOfBytesRead != numOfBytesToRequest) {
-        return false;
-    }
-
-    return true;
+    return this->requestData(SenseKitProtocolGetFormattedValues, numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
 }
 
 /**
@@ -116,31 +92,7 @@ bool SenseKitBoard::getFormattedData(size_t numOfBytesToRequest, uint8_t* buffer
  * @return false                false if the request or read fails
  */
 bool SenseKitBoard::getRawData(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
-    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0)) {
-        return false;
-    }
-
-    *numOfBytesRead = 0;
-
-    const uint8_t payload[] = { RequestData, GetRawValues };
-
-    bool success = this->writeBytes(payload, sizeof(payload));
-
-    if (success == false) {
-        return false;
-    }
-
-    success = this->readBytes(numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
-
-    if (success == false) {
-        return false;
-    }
-
-    if (*numOfBytesRead != numOfBytesToRequest) {
-        return false;
-    }
-
-    return true;
+    return this->requestData(SenseKitProtocolGetRawValues, numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
 }
 
 /**
@@ -155,24 +107,13 @@ bool SenseKitBoard::getDataReady(uint8_t* dataReadyByte) {
         return false;
     }
 
-    const uint8_t payload[] = { RequestData, GetDataReady };
     uint8_t response[1];
     size_t numOfBytesToRequest = 1;
     size_t numOfBytesRead = 0;
 
-    bool success = this->writeBytes(payload, sizeof(payload));
+    bool success = this->requestData(SenseKitProtocolGetDataReady, numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
 
     if (success == false) {
-        return false;
-    }
-
-    success = this->readBytes(numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
-
-    if (success == false) {
-        return false;
-    }
-
-    if (numOfBytesRead != numOfBytesToRequest) {
         return false;
     }
 
@@ -194,24 +135,13 @@ bool SenseKitBoard::getVersion(uint8_t* major, uint8_t* minor) {
         return false;
     }
 
-    const uint8_t payload[] = { RequestData, GetFirmwareVersion };
     uint8_t response[2];
     size_t numOfBytesToRequest = 2;
     size_t numOfBytesRead = 0;
 
-    bool success = this->writeBytes(payload, sizeof(payload));
+    bool success = this->requestData(SenseKitProtocolGetFirmwareVersion, numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
 
     if (success == false) {
-        return false;
-    }
-
-    success = this->readBytes(numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
-
-    if (success == false) {
-        return false;
-    }
-
-    if (numOfBytesRead != numOfBytesToRequest) {
         return false;
     }
 
@@ -228,17 +158,55 @@ bool SenseKitBoard::getVersion(uint8_t* major, uint8_t* minor) {
  * @return false    false if the write fails
  */
 bool SenseKitBoard::enterDFU(void) {
-    const uint8_t payload[] = { RequestOperation, EnterDFU };
-
-    bool success = this->writeBytes(payload, sizeof(payload));
-
-    return success;
+    return this->requestOperation(SenseKitProtocolEnterDFU);
 }
 
 /**
  * @brief protected methods
  *
  */
+
+/**
+ * @brief performs a request data transaction and fills the provided buffer
+ *
+ * @param requestDataMessage    request data message to send
+ * @param numOfBytesToRequest   number of bytes to request from the device
+ * @param buffer                buffer to fill with returned data
+ * @param bufferSize            size of buffer
+ * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
+ * @return true                 true if the request and read completed successfully
+ * @return false                false if the request or read fails
+ */
+bool SenseKitBoard::requestData(uint8_t requestDataMessage, size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
+    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0)) {
+        return false;
+    }
+
+    *numOfBytesRead = 0;
+
+    const uint8_t payload[] = { SenseKitProtocolRequestData, requestDataMessage };
+
+    bool success = this->writeBytes(payload, sizeof(payload));
+
+    if (success == false) {
+        return false;
+    }
+
+    return this->readBytes(numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
+}
+
+/**
+ * @brief performs a request operation transaction
+ *
+ * @param requestOperationMessage   request operation message to send
+ * @return true                     true if the request was written successfully
+ * @return false                    false if the write fails
+ */
+bool SenseKitBoard::requestOperation(uint8_t requestOperationMessage) {
+    const uint8_t payload[] = { SenseKitProtocolRequestOperation, requestOperationMessage };
+
+    return this->writeBytes(payload, sizeof(payload));
+}
 
 /**
  * @brief performs who am i request to get the device ID of a Qwiic connect module
@@ -252,29 +220,18 @@ bool SenseKitBoard::getDeviceID(uint8_t* deviceID) {
         return false;
     }
 
-    const uint8_t payload[] = { RequestData, WhoAmI };
     uint8_t response[3];
     size_t numOfBytesToRequest = 3;
     size_t numOfBytesRead = 0;
 
-    bool success = this->writeBytes(payload, sizeof(payload));
+    bool success = this->requestData(SenseKitProtocolWhoAmI, numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
 
     if (success == false) {
         return false;
     }
 
-    success = this->readBytes(numOfBytesToRequest, response, sizeof(response), &numOfBytesRead);
-
-    if (success == false) {
-        return false;
-    }
-
-    if (numOfBytesRead != numOfBytesToRequest) {
-        return false;
-    }
-
-    if (response[0] == RequestData) {
-        if (response[1] == WhoAmI) {
+    if (response[0] == SenseKitProtocolRequestData) {
+        if (response[1] == SenseKitProtocolWhoAmI) {
             *deviceID = response[2];
             return true;
         }

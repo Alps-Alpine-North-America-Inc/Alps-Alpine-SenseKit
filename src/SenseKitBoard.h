@@ -132,6 +132,32 @@ public:
 protected:
 
     /**
+     * @brief performs a request data transaction and fills the provided buffer
+     *
+     * @param requestDataMessage    request data message to send
+     * @param numOfBytesToRequest   number of bytes to request from the device
+     * @param buffer                buffer to fill with returned data
+     * @param bufferSize            size of buffer
+     * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
+     * @return true                 true if the request and read completed successfully
+     * @return false                false if the request or read fails
+     */
+    bool requestData(uint8_t  requestDataMessage,
+                     size_t   numOfBytesToRequest,
+                     uint8_t* buffer,
+                     size_t   bufferSize,
+                     size_t*  numOfBytesRead);
+
+    /**
+     * @brief performs a request operation transaction
+     *
+     * @param requestOperationMessage   request operation message to send
+     * @return true                     true if the request was written successfully
+     * @return false                    false if the write fails
+     */
+    bool requestOperation(uint8_t requestOperationMessage);
+
+    /**
      * @brief performs who am i request to get the device ID of a Qwiic connect module
      *
      * @param deviceID      will be filled with the returned device ID
