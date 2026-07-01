@@ -1,1 +1,31 @@
+# datatypes (KEYWORD1)
+SenseKitBoard                         KEYWORD1
 
+
+# methods and functions (KEYWORD2)
+begin                                 KEYWORD2
+getFormattedData                      KEYWORD2
+getRawData                            KEYWORD2
+getDataReady                          KEYWORD2
+getVersion                            KEYWORD2
+enterDFU                              KEYWORD2
+requestData                           KEYWORD2
+requestOperation                      KEYWORD2
+getDeviceID                           KEYWORD2
+writeBytes                            KEYWORD2
+readBytes                             KEYWORD2
+
+
+# instances (KEYWORD2)
+
+
+# constants (LITERAL1)
+SenseKitProtocolRequestData           LITERAL1
+SenseKitProtocolRequestOperation      LITERAL1
+SenseKitProtocolWhoAmI                LITERAL1
+SenseKitProtocolGetFormattedValues    LITERAL1
+SenseKitProtocolGetRawValues          LITERAL1
+SenseKitProtocolGetDataReady          LITERAL1
+SenseKitProtocolGetFirmwareVersion    LITERAL1
+SenseKitProtocolPerformCalibration    LITERAL1
+SenseKitProtocolEnterDFU              LITERAL1
