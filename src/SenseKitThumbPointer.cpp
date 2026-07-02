@@ -321,15 +321,15 @@ bool SenseKitThumbPointer::readFloatLittleEndian(const uint8_t* buffer, float* v
         return false;
     }
 
-    /* check that the size of a float will match the size of rawValue to avoid unpredicted behavior */
-    if (sizeof(float) != sizeof(rawValue)) {
-        return false;
-    }
-
     uint32_t rawValue = (uint32_t)buffer[0]
                       | ((uint32_t)buffer[1] << 8)
                       | ((uint32_t)buffer[2] << 16)
                       | ((uint32_t)buffer[3] << 24);
+
+    /* check that the size of a float will match the size of rawValue to avoid unpredicted behavior */
+    if (sizeof(float) != sizeof(rawValue)) {
+        return false;
+    }
 
     memcpy(value, &rawValue, sizeof(*value));
 
