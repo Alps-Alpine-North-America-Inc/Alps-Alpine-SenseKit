@@ -55,10 +55,10 @@ class SenseKitThumbPointer : public SenseKitBoard {
 
 public:
 
-    static constexpr uint8_t DefaultI2CAddress = 0x62;
-    static constexpr uint8_t DeviceID = 0x01;
-    static constexpr size_t FormattedDataBytes = 9;
-    static constexpr size_t RawDataBytes = 5;
+    static constexpr uint8_t DefaultI2CAddress  = 0x62;
+    static constexpr uint8_t DeviceID           = 0x01;
+    static constexpr size_t  FormattedDataBytes = 9;
+    static constexpr size_t  RawDataBytes       = 5;
 
     /**
      * @brief constructor
@@ -165,9 +165,9 @@ private:
      * @param buffer    buffer containing at least 4 bytes
      * @param value     will be filled with the decoded float value
      * @return true     true if the value was decoded successfully
-     * @return false    false if parameters are invalid
+     * @return false    false if parameters are invalid or size of float isn't 4 bytes
      */
-    bool readFloatLittleEndian(const uint8_t* buffer, float* value);
+    static bool readFloatLittleEndian(const uint8_t* buffer, float* value);
 
     /**
      * @brief reads a little-endian uint16_t from the provided buffer
@@ -177,7 +177,7 @@ private:
      * @return true     true if the value was decoded successfully
      * @return false    false if parameters are invalid
      */
-    bool readUint16LittleEndian(const uint8_t* buffer, uint16_t* value);
+    static bool readUint16LittleEndian(const uint8_t* buffer, uint16_t* value);
 };
 
 
