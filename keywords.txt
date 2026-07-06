@@ -1,6 +1,7 @@
 # datatypes (KEYWORD1)
 SenseKitBoard                           KEYWORD1
 SenseKitThumbPointer                    KEYWORD1
+SenseKitResistivePositionSensor         KEYWORD1
 
 
 # methods and functions (KEYWORD2)
@@ -31,6 +32,10 @@ getRawSwitchPressed                     KEYWORD2
 performBuiltInCalibration               KEYWORD2
 readFloatLittleEndian                   KEYWORD2
 readUint16LittleEndian                  KEYWORD2
+
+# SenseKitResistivePositionSensor
+getAngle                                KEYWORD2
+getRawPosition                          KEYWORD2
 
 
 # instances (KEYWORD2)
