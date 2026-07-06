@@ -2,6 +2,8 @@
 SenseKitBoard                           KEYWORD1
 SenseKitThumbPointer                    KEYWORD1
 SenseKitResistivePositionSensor         KEYWORD1
+SenseKitDualSwitchingMagneticSensor     KEYWORD1
+SenseKitForceSensor                     KEYWORD1
 
 
 # methods and functions (KEYWORD2)
@@ -37,6 +39,15 @@ readUint16LittleEndian                  KEYWORD2
 getAngle                                KEYWORD2
 getRawPosition                          KEYWORD2
 
+# SenseKitForceSensor
+getForce                                KEYWORD2
+getRawForce                             KEYWORD2
+
+# SenseKitDualSwitchingMagneticSensor
+getDetectedMagneticPole                 KEYWORD2
+getSouthSwitchDetection                 KEYWORD2
+getNorthSwitchDetection                 KEYWORD2
+
 
 # instances (KEYWORD2)
 
@@ -56,3 +67,10 @@ DefaultI2CAddress                       LITERAL1
 DeviceID                                LITERAL1
 FormattedDataBytes                      LITERAL1
 RawDataBytes                            LITERAL1
+NoPoleDetected                          LITERAL1
+SouthPoleDetected                       LITERAL1
+NorthPoleDetected                       LITERAL1
+PoleDetectionFailed                     LITERAL1
+SwitchDetected                          LITERAL1
+SwitchNotDetected                       LITERAL1
+SwitchReadFailed                        LITERAL1
