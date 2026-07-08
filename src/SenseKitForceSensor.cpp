@@ -129,20 +129,20 @@ float SenseKitForceSensor::getForce(void) {
 /**
  * @brief requests raw force sensor values from the device
  *
- * @param rawForceDifferential   will be filled with the raw force differential reading, or RawForceFailed if method fails
- * @return true                  true if the request and read completed successfully
- * @return false                 false if rawForceDifferential is invalid or the request, read, or decode fails
+ * @param rawForce   will be filled with the raw force reading, or RawForceFailed if method fails
+ * @return true      true if the request and read completed successfully
+ * @return false     false if rawForce is invalid or the request, read, or decode fails
  */
-bool SenseKitForceSensor::getRawValues(uint16_t* rawForceDifferential) {
-    if (rawForceDifferential == nullptr) {
+bool SenseKitForceSensor::getRawValues(uint16_t* rawForce) {
+    if (rawForce == nullptr) {
         return false;
     }
 
-    *rawForceDifferential = RawForceFailed;
+    *rawForce = RawForceFailed;
 
     uint8_t buffer[RawDataBytes];
     size_t numOfBytesRead = 0;
-    uint16_t rawForceDifferentialRead = RawForceFailed;
+    uint16_t rawForceRead = RawForceFailed;
 
     bool success = this->getRawData(RawDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -154,30 +154,30 @@ bool SenseKitForceSensor::getRawValues(uint16_t* rawForceDifferential) {
         return false;
     }
 
-    success = readUint16LittleEndian(buffer, &rawForceDifferentialRead);
+    success = readUint16LittleEndian(buffer, &rawForceRead);
 
     if (success == false) {
         return false;
     }
 
-    *rawForceDifferential = rawForceDifferentialRead;
+    *rawForce = rawForceRead;
 
     return true;
 }
 
 /**
- * @brief requests the raw force differential reading from the device
+ * @brief requests the raw force reading from the device
  *
- * @return raw force differential reading, or RawForceFailed if the request fails
+ * @return raw force reading, or RawForceFailed if the request fails
  */
 uint16_t SenseKitForceSensor::getRawForce(void) {
-    uint16_t rawForceDifferential = RawForceFailed;
+    uint16_t rawForce = RawForceFailed;
 
-    bool success = this->getRawValues(&rawForceDifferential);
+    bool success = this->getRawValues(&rawForce);
 
     if (success == false) {
         return RawForceFailed;
     }
 
-    return rawForceDifferential;
+    return rawForce;
 }
