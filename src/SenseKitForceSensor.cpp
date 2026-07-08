@@ -129,7 +129,7 @@ float SenseKitForceSensor::getForce(void) {
 /**
  * @brief requests raw force sensor values from the device
  *
- * @param rawForce   will be filled with the raw force reading, or RawForceFailed if method fails
+ * @param rawForce   will be filled with the raw force reading (analog value), or RawForceFailed if method fails
  * @return true      true if the request and read completed successfully
  * @return false     false if rawForce is invalid or the request, read, or decode fails
  */
@@ -166,7 +166,7 @@ bool SenseKitForceSensor::getRawValues(uint16_t* rawForce) {
 }
 
 /**
- * @brief requests the raw force reading from the device
+ * @brief requests the raw force reading (analog value) from the device
  *
  * @return raw force reading, or RawForceFailed if the request fails
  */

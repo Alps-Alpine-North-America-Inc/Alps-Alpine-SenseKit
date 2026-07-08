@@ -88,6 +88,8 @@ public:
     /**
      * @brief requests formatted ThumbPointer values from the device
      *
+     * @note formatted float values assume a 32-bit float representation on the target platform
+     *
      * @param formattedXAxis    will be filled with the formatted X axis reading
      * @param formattedYAxis    will be filled with the formatted Y axis reading
      * @param switchPressed     will be filled with SwitchNotPressed or SwitchPressed
@@ -101,12 +103,16 @@ public:
     /**
      * @brief requests the formatted X axis position from the device
      *
+     * @note formatted float values assume a 32-bit float representation on the target platform
+     *
      * @return formatted X axis reading, or FormattedPositionFailed if the request fails
      */
     float getFormattedXPosition(void);
 
     /**
      * @brief requests the formatted Y axis position from the device
+     *
+     * @note formatted float values assume a 32-bit float representation on the target platform
      *
      * @return formatted Y axis reading, or FormattedPositionFailed if the request fails
      */

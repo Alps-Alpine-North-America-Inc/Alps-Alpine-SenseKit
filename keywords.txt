@@ -15,11 +15,6 @@ getRawData                              KEYWORD2
 getDataReady                            KEYWORD2
 getVersion                              KEYWORD2
 enterDFU                                KEYWORD2
-requestData                             KEYWORD2
-requestOperation                        KEYWORD2
-getDeviceID                             KEYWORD2
-writeBytes                              KEYWORD2
-readBytes                               KEYWORD2
 
 # SenseKitThumbPointer
 isConnected                             KEYWORD2
@@ -32,19 +27,26 @@ getRawXPosition                         KEYWORD2
 getRawYPosition                         KEYWORD2
 getRawSwitchPressed                     KEYWORD2
 performBuiltInCalibration               KEYWORD2
-readFloatLittleEndian                   KEYWORD2
-readUint16LittleEndian                  KEYWORD2
 
 # SenseKitResistivePositionSensor
+isConnected                             KEYWORD2
+getFormattedValues                      KEYWORD2
+getRawValues                            KEYWORD2
 getAngle                                KEYWORD2
 getRawPosition                          KEYWORD2
 
 # SenseKitForceSensor
+isConnected                             KEYWORD2
+getFormattedValues                      KEYWORD2
+getRawValues                            KEYWORD2
 getForce                                KEYWORD2
 getRawForce                             KEYWORD2
 
 # SenseKitDualSwitchingMagneticSensor
+isConnected                             KEYWORD2
+getFormattedValues                      KEYWORD2
 getDetectedMagneticPole                 KEYWORD2
+getRawValues                            KEYWORD2
 getSouthSwitchDetection                 KEYWORD2
 getNorthSwitchDetection                 KEYWORD2
 

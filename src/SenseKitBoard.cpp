@@ -245,6 +245,8 @@ bool SenseKitBoard::getDeviceID(uint8_t* deviceID) {
 /**
  * @brief reads a little-endian float from the provided buffer
  *
+ * @note this library assumes IEEE 754 32-bit float values when decoding formatted float data
+ *
  * @param buffer    buffer containing at least 4 bytes
  * @param value     will be filled with the decoded float value
  * @return true     true if the value was decoded successfully

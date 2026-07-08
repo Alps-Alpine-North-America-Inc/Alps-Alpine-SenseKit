@@ -85,6 +85,8 @@ public:
     /**
      * @brief requests formatted force sensor values from the device
      *
+     * @note formatted float values assume a 32-bit float representation on the target platform
+     *
      * @param forceN    will be filled with the force reading in newtons, or ForceFailed if method fails
      * @return true     true if the request and read completed successfully
      * @return false    false if forceN is invalid or the request, read, or decode fails
@@ -94,6 +96,8 @@ public:
     /**
      * @brief requests the formatted force reading from the device
      *
+     * @note formatted float values assume a 32-bit float representation on the target platform
+     *
      * @return force reading in newtons, or ForceFailed if the request fails
      */
     float getForce(void);
@@ -101,14 +105,14 @@ public:
     /**
      * @brief requests raw force sensor values from the device
      *
-     * @param rawForce   will be filled with the raw force reading, or RawForceFailed if method fails
+     * @param rawForce   will be filled with the raw force reading (analog value), or RawForceFailed if method fails
      * @return true      true if the request and read completed successfully
      * @return false     false if rawForce is invalid or the request, read, or decode fails
      */
     bool getRawValues(uint16_t* rawForce);
 
     /**
-     * @brief requests the raw force reading from the device
+     * @brief requests the raw force reading (analog value) from the device
      *
      * @return raw force reading, or RawForceFailed if the request fails
      */
