@@ -36,6 +36,8 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 
+#include <string.h>
+
 #include "SenseKitBoard.h"
 #include "SenseKitProtocol.h"
 
@@ -178,7 +180,7 @@ bool SenseKitBoard::enterDFU(void) {
  * @return false                false if the request or read fails
  */
 bool SenseKitBoard::requestData(uint8_t requestDataMessage, size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
-    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0)) {
+    if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0) || (numOfBytesToRequest == 0)) {
         return false;
     }
 
@@ -238,6 +240,51 @@ bool SenseKitBoard::getDeviceID(uint8_t* deviceID) {
     }
 
     return false;
+}
+
+/**
+ * @brief reads a little-endian float from the provided buffer
+ *
+ * @param buffer    buffer containing at least 4 bytes
+ * @param value     will be filled with the decoded float value
+ * @return true     true if the value was decoded successfully
+ * @return false    false if parameters are invalid or size of float isn't 4 bytes
+ */
+bool SenseKitBoard::readFloatLittleEndian(const uint8_t* buffer, float* value) {
+    if ((buffer == nullptr) || (value == nullptr)) {
+        return false;
+    }
+
+    uint32_t rawValue = (uint32_t)buffer[0]
+                      | ((uint32_t)buffer[1] << 8)
+                      | ((uint32_t)buffer[2] << 16)
+                      | ((uint32_t)buffer[3] << 24);
+
+    if (sizeof(float) != sizeof(rawValue)) {
+        return false;
+    }
+
+    memcpy(value, &rawValue, sizeof(*value));
+
+    return true;
+}
+
+/**
+ * @brief reads a little-endian uint16_t from the provided buffer
+ *
+ * @param buffer    buffer containing at least 2 bytes
+ * @param value     will be filled with the decoded uint16_t value
+ * @return true     true if the value was decoded successfully
+ * @return false    false if parameters are invalid
+ */
+bool SenseKitBoard::readUint16LittleEndian(const uint8_t* buffer, uint16_t* value) {
+    if ((buffer == nullptr) || (value == nullptr)) {
+        return false;
+    }
+
+    *value = (uint16_t)buffer[0] | ((uint16_t)buffer[1] << 8);
+
+    return true;
 }
 
 /**

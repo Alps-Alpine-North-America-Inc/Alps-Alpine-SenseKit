@@ -112,18 +112,6 @@ public:
      */
     uint16_t getRawPosition(void);
 
-
-private:
-
-    /**
-     * @brief reads a little-endian uint16_t from the provided buffer
-     *
-     * @param buffer    buffer containing at least 2 bytes
-     * @param value     will be filled with the decoded uint16_t value
-     * @return true     true if the value was decoded successfully
-     * @return false    false if parameters are invalid
-     */
-    static bool readUint16LittleEndian(const uint8_t* buffer, uint16_t* value);
 };
 
 
