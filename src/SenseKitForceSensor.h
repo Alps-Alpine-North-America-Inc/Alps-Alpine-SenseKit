@@ -55,10 +55,12 @@ class SenseKitForceSensor : public SenseKitBoard {
 
 public:
 
-    static constexpr uint8_t DefaultI2CAddress  = 0x74;
-    static constexpr uint8_t DeviceID           = 0x05;
-    static constexpr size_t  FormattedDataBytes = 4;
-    static constexpr size_t  RawDataBytes       = 2;
+    static constexpr uint8_t  DefaultI2CAddress  = 0x74;
+    static constexpr uint8_t  DeviceID           = 0x05;
+    static constexpr size_t   FormattedDataBytes = 4;
+    static constexpr size_t   RawDataBytes       = 2;
+    static constexpr float    ForceFailed        = NAN;
+    static constexpr uint16_t RawForceFailed     = 0xFFFF;
 
     /**
      * @brief constructor
@@ -83,7 +85,7 @@ public:
     /**
      * @brief requests formatted force sensor values from the device
      *
-     * @param forceN    will be filled with the force reading in newtons, or NAN if method fails
+     * @param forceN    will be filled with the force reading in newtons, or ForceFailed if method fails
      * @return true     true if the request and read completed successfully
      * @return false    false if forceN is invalid or the request, read, or decode fails
      */
@@ -92,14 +94,14 @@ public:
     /**
      * @brief requests the formatted force reading from the device
      *
-     * @return force reading in newtons, or NAN if the request fails
+     * @return force reading in newtons, or ForceFailed if the request fails
      */
     float getForce(void);
 
     /**
      * @brief requests raw force sensor values from the device
      *
-     * @param rawForceDifferential   will be filled with the raw force differential reading, or 0xFFFF if method fails
+     * @param rawForceDifferential   will be filled with the raw force differential reading, or RawForceFailed if method fails
      * @return true                  true if the request and read completed successfully
      * @return false                 false if rawForceDifferential is invalid or the request, read, or decode fails
      */
@@ -108,7 +110,7 @@ public:
     /**
      * @brief requests the raw force differential reading from the device
      *
-     * @return raw force differential reading, or 0xFFFF if the request fails
+     * @return raw force differential reading, or RawForceFailed if the request fails
      */
     uint16_t getRawForce(void);
 

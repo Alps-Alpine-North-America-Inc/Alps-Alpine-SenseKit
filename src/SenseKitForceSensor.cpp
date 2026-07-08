@@ -73,7 +73,7 @@ bool SenseKitForceSensor::isConnected(void) {
 /**
  * @brief requests formatted force sensor values from the device
  *
- * @param forceN    will be filled with the force reading in newtons, or NAN if method fails
+ * @param forceN    will be filled with the force reading in newtons, or ForceFailed if method fails
  * @return true     true if the request and read completed successfully
  * @return false    false if forceN is invalid or the request, read, or decode fails
  */
@@ -82,11 +82,11 @@ bool SenseKitForceSensor::getFormattedValues(float* forceN) {
         return false;
     }
 
-    *forceN = NAN;
+    *forceN = ForceFailed;
 
     uint8_t buffer[FormattedDataBytes];
     size_t numOfBytesRead = 0;
-    float forceNRead = NAN;
+    float forceNRead = ForceFailed;
 
     bool success = this->getFormattedData(FormattedDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -112,15 +112,15 @@ bool SenseKitForceSensor::getFormattedValues(float* forceN) {
 /**
  * @brief requests the formatted force reading from the device
  *
- * @return force reading in newtons, or NAN if the request fails
+ * @return force reading in newtons, or ForceFailed if the request fails
  */
 float SenseKitForceSensor::getForce(void) {
-    float forceN = NAN;
+    float forceN = ForceFailed;
 
     bool success = this->getFormattedValues(&forceN);
 
     if (success == false) {
-        return NAN;
+        return ForceFailed;
     }
 
     return forceN;
@@ -129,7 +129,7 @@ float SenseKitForceSensor::getForce(void) {
 /**
  * @brief requests raw force sensor values from the device
  *
- * @param rawForceDifferential   will be filled with the raw force differential reading, or 0xFFFF if method fails
+ * @param rawForceDifferential   will be filled with the raw force differential reading, or RawForceFailed if method fails
  * @return true                  true if the request and read completed successfully
  * @return false                 false if rawForceDifferential is invalid or the request, read, or decode fails
  */
@@ -138,11 +138,11 @@ bool SenseKitForceSensor::getRawValues(uint16_t* rawForceDifferential) {
         return false;
     }
 
-    *rawForceDifferential = 0xFFFF;
+    *rawForceDifferential = RawForceFailed;
 
     uint8_t buffer[RawDataBytes];
     size_t numOfBytesRead = 0;
-    uint16_t rawForceDifferentialRead = 0xFFFF;
+    uint16_t rawForceDifferentialRead = RawForceFailed;
 
     bool success = this->getRawData(RawDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -168,15 +168,15 @@ bool SenseKitForceSensor::getRawValues(uint16_t* rawForceDifferential) {
 /**
  * @brief requests the raw force differential reading from the device
  *
- * @return raw force differential reading, or 0xFFFF if the request fails
+ * @return raw force differential reading, or RawForceFailed if the request fails
  */
 uint16_t SenseKitForceSensor::getRawForce(void) {
-    uint16_t rawForceDifferential = 0xFFFF;
+    uint16_t rawForceDifferential = RawForceFailed;
 
     bool success = this->getRawValues(&rawForceDifferential);
 
     if (success == false) {
-        return 0xFFFF;
+        return RawForceFailed;
     }
 
     return rawForceDifferential;

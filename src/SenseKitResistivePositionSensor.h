@@ -55,10 +55,12 @@ class SenseKitResistivePositionSensor : public SenseKitBoard {
 
 public:
 
-    static constexpr uint8_t DefaultI2CAddress  = 0x5C;
-    static constexpr uint8_t DeviceID           = 0x06;
-    static constexpr size_t  FormattedDataBytes = 2;
-    static constexpr size_t  RawDataBytes       = 2;
+    static constexpr uint8_t  DefaultI2CAddress  = 0x5C;
+    static constexpr uint8_t  DeviceID           = 0x06;
+    static constexpr size_t   FormattedDataBytes = 2;
+    static constexpr size_t   RawDataBytes       = 2;
+    static constexpr uint16_t AngleReadFailed    = 0xFFFF;
+    static constexpr uint16_t RawPositionFailed  = 0xFFFF;
 
     /**
      * @brief constructor
@@ -83,7 +85,7 @@ public:
     /**
      * @brief requests formatted resistive position sensor values from the device
      *
-     * @param angleDegrees  will be filled with the angle position reading in degrees, or 0xFFFF if the method fails
+     * @param angleDegrees  will be filled with the angle position reading in degrees, or AngleReadFailed if the method fails
      * @return true         true if the request and read completed successfully
      * @return false        false if angleDegrees is invalid or the request, read, or decode fails
      */
@@ -92,14 +94,14 @@ public:
     /**
      * @brief requests the angle position reading from the device
      *
-     * @return angle position reading in degrees, or 0xFFFF if the request fails
+     * @return angle position reading in degrees, or AngleReadFailed if the request fails
      */
     uint16_t getAngle(void);
 
     /**
      * @brief requests raw resistive position sensor values from the device
      *
-     * @param positionReading   will be filled with the raw position reading, or 0xFFFF if the method fails
+     * @param positionReading   will be filled with the raw position reading, or RawPositionFailed if the method fails
      * @return true             true if the request and read completed successfully
      * @return false            false if positionReading is invalid or the request, read, or decode fails
      */
@@ -108,7 +110,7 @@ public:
     /**
      * @brief requests the raw position reading from the device
      *
-     * @return raw position reading, or 0xFFFF if the request fails
+     * @return raw position reading, or RawPositionFailed if the request fails
      */
     uint16_t getRawPosition(void);
 

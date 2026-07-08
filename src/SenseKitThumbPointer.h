@@ -55,10 +55,15 @@ class SenseKitThumbPointer : public SenseKitBoard {
 
 public:
 
-    static constexpr uint8_t DefaultI2CAddress  = 0x62;
-    static constexpr uint8_t DeviceID           = 0x01;
-    static constexpr size_t  FormattedDataBytes = 9;
-    static constexpr size_t  RawDataBytes       = 5;
+    static constexpr uint8_t  DefaultI2CAddress       = 0x62;
+    static constexpr uint8_t  DeviceID                = 0x01;
+    static constexpr size_t   FormattedDataBytes      = 9;
+    static constexpr size_t   RawDataBytes            = 5;
+    static constexpr float    FormattedPositionFailed = NAN;
+    static constexpr uint8_t  SwitchNotPressed        = 0x00;
+    static constexpr uint8_t  SwitchPressed           = 0x01;
+    static constexpr uint8_t  SwitchStateFailed       = 0xFF;
+    static constexpr uint16_t RawPositionFailed       = 0xFFFF;
 
     /**
      * @brief constructor
@@ -85,7 +90,7 @@ public:
      *
      * @param formattedXAxis    will be filled with the formatted X axis reading
      * @param formattedYAxis    will be filled with the formatted Y axis reading
-     * @param switchPressed     will be filled with the switch pressed state
+     * @param switchPressed     will be filled with SwitchNotPressed or SwitchPressed
      * @return true             true if the request and read completed successfully
      * @return false            false if the request, read, or decode fails
      */
@@ -96,21 +101,21 @@ public:
     /**
      * @brief requests the formatted X axis position from the device
      *
-     * @return formatted X axis reading, or NAN if the request fails
+     * @return formatted X axis reading, or FormattedPositionFailed if the request fails
      */
     float getFormattedXPosition(void);
 
     /**
      * @brief requests the formatted Y axis position from the device
      *
-     * @return formatted Y axis reading, or NAN if the request fails
+     * @return formatted Y axis reading, or FormattedPositionFailed if the request fails
      */
     float getFormattedYPosition(void);
 
     /**
      * @brief requests the formatted switch pressed state from the device
      *
-     * @return switch pressed state, or 0xFF if the request fails
+     * @return SwitchNotPressed, SwitchPressed, or SwitchStateFailed if the request fails
      */
     uint8_t getFormattedSwitchPressed(void);
 
@@ -119,7 +124,7 @@ public:
      *
      * @param rawXAxis          will be filled with the raw X axis reading
      * @param rawYAxis          will be filled with the raw Y axis reading
-     * @param rawSwitchPressed  will be filled with the raw switch state
+     * @param rawSwitchPressed  will be filled with SwitchNotPressed or SwitchPressed
      * @return true             true if the request and read completed successfully
      * @return false            false if the request, read, or decode fails
      */
@@ -130,21 +135,21 @@ public:
     /**
      * @brief requests the raw X axis position from the device
      *
-     * @return raw X axis reading, or 0xFFFF if the request fails
+     * @return raw X axis reading, or RawPositionFailed if the request fails
      */
     uint16_t getRawXPosition(void);
 
     /**
      * @brief requests the raw Y axis position from the device
      *
-     * @return raw Y axis reading, or 0xFFFF if the request fails
+     * @return raw Y axis reading, or RawPositionFailed if the request fails
      */
     uint16_t getRawYPosition(void);
 
     /**
      * @brief requests the raw switch pressed state from the device
      *
-     * @return raw switch state, or 0xFF if the request fails
+     * @return SwitchNotPressed, SwitchPressed, or SwitchStateFailed if the request fails
      */
     uint8_t getRawSwitchPressed(void);
 

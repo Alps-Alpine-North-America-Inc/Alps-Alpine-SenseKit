@@ -74,7 +74,7 @@ bool SenseKitDualSwitchingMagneticSensor::isConnected(void) {
 /**
  * @brief requests formatted magnetic sensor values from the device
  *
- * @param detectedMagneticPole  will be filled with detected magnetic pole, or 0xFF if the method fails
+ * @param detectedMagneticPole  will be filled with detected magnetic pole, or PoleDetectionFailed if the method fails
  * @return true                 true if the request and read completed successfully
  * @return false                false if detectedMagneticPole is invalid or the request or read fails
  */
@@ -106,7 +106,7 @@ bool SenseKitDualSwitchingMagneticSensor::getFormattedValues(uint8_t* detectedMa
 /**
  * @brief requests the detected magnetic pole from the device
  *
- * @return detected magnetic pole, or 0xFF if the request fails
+ * @return detected magnetic pole, or PoleDetectionFailed if the request fails
  */
 uint8_t SenseKitDualSwitchingMagneticSensor::getDetectedMagneticPole(void) {
     uint8_t detectedMagneticPole = PoleDetectionFailed;
@@ -123,8 +123,8 @@ uint8_t SenseKitDualSwitchingMagneticSensor::getDetectedMagneticPole(void) {
 /**
  * @brief requests raw magnetic sensor values from the device
  *
- * @param southSwitchDetection  will be filled with the south switch detection value, or 0xFF if the method fails
- * @param northSwitchDetection  will be filled with the north switch detection value, or 0xFF if the method fails
+ * @param southSwitchDetection  will be filled with the south switch detection value, or SwitchReadFailed if the method fails
+ * @param northSwitchDetection  will be filled with the north switch detection value, or SwitchReadFailed if the method fails
  * @return true                 true if the request and read completed successfully
  * @return false                false if parameters are invalid or the request or read fails
  */

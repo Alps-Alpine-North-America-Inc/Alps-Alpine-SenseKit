@@ -74,3 +74,11 @@ PoleDetectionFailed                     LITERAL1
 SwitchDetected                          LITERAL1
 SwitchNotDetected                       LITERAL1
 SwitchReadFailed                        LITERAL1
+SwitchNotPressed                        LITERAL1
+SwitchPressed                           LITERAL1
+SwitchStateFailed                       LITERAL1
+FormattedPositionFailed                 LITERAL1
+RawPositionFailed                       LITERAL1
+AngleReadFailed                         LITERAL1
+ForceFailed                             LITERAL1
+RawForceFailed                          LITERAL1

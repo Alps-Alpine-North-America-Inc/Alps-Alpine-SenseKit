@@ -74,7 +74,7 @@ bool SenseKitResistivePositionSensor::isConnected(void) {
 /**
  * @brief requests formatted resistive position sensor values from the device
  *
- * @param angleDegrees  will be filled with the angle position reading in degrees, or 0xFFFF if method fails
+ * @param angleDegrees  will be filled with the angle position reading in degrees, or AngleReadFailed if method fails
  * @return true         true if the request and read completed successfully
  * @return false        false if angleDegrees is invalid or the request, read, or decode fails
  */
@@ -83,11 +83,11 @@ bool SenseKitResistivePositionSensor::getFormattedValues(uint16_t* angleDegrees)
         return false;
     }
 
-    *angleDegrees = 0xFFFF;
+    *angleDegrees = AngleReadFailed;
 
     uint8_t buffer[FormattedDataBytes];
     size_t numOfBytesRead = 0;
-    uint16_t angleDegreesRead = 0xFFFF;
+    uint16_t angleDegreesRead = AngleReadFailed;
 
     bool success = this->getFormattedData(FormattedDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -113,15 +113,15 @@ bool SenseKitResistivePositionSensor::getFormattedValues(uint16_t* angleDegrees)
 /**
  * @brief requests the angle position reading from the device
  *
- * @return angle position reading in degrees, or 0xFFFF if the request fails
+ * @return angle position reading in degrees, or AngleReadFailed if the request fails
  */
 uint16_t SenseKitResistivePositionSensor::getAngle(void) {
-    uint16_t angleDegrees = 0xFFFF;
+    uint16_t angleDegrees = AngleReadFailed;
 
     bool success = this->getFormattedValues(&angleDegrees);
 
     if (success == false) {
-        return 0xFFFF;
+        return AngleReadFailed;
     }
 
     return angleDegrees;
@@ -130,7 +130,7 @@ uint16_t SenseKitResistivePositionSensor::getAngle(void) {
 /**
  * @brief requests raw resistive position sensor values from the device
  *
- * @param positionReading   will be filled with the raw position reading, or 0xFFFF if method fails
+ * @param positionReading   will be filled with the raw position reading, or RawPositionFailed if method fails
  * @return true             true if the request and read completed successfully
  * @return false            false if positionReading is invalid or the request, read, or decode fails
  */
@@ -139,11 +139,11 @@ bool SenseKitResistivePositionSensor::getRawValues(uint16_t* positionReading) {
         return false;
     }
 
-    *positionReading = 0xFFFF;
+    *positionReading = RawPositionFailed;
 
     uint8_t buffer[RawDataBytes];
     size_t numOfBytesRead = 0;
-    uint16_t positionReadingRead = 0xFFFF;
+    uint16_t positionReadingRead = RawPositionFailed;
 
     bool success = this->getRawData(RawDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -169,15 +169,15 @@ bool SenseKitResistivePositionSensor::getRawValues(uint16_t* positionReading) {
 /**
  * @brief requests the raw position reading from the device
  *
- * @return raw position reading, or 0xFFFF if the request fails
+ * @return raw position reading, or RawPositionFailed if the request fails
  */
 uint16_t SenseKitResistivePositionSensor::getRawPosition(void) {
-    uint16_t positionReading = 0xFFFF;
+    uint16_t positionReading = RawPositionFailed;
 
     bool success = this->getRawValues(&positionReading);
 
     if (success == false) {
-        return 0xFFFF;
+        return RawPositionFailed;
     }
 
     return positionReading;

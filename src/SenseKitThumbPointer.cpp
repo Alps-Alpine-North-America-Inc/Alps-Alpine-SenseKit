@@ -76,7 +76,7 @@ bool SenseKitThumbPointer::isConnected(void) {
  *
  * @param formattedXAxis    will be filled with the formatted X axis reading
  * @param formattedYAxis    will be filled with the formatted Y axis reading
- * @param switchPressed     will be filled with the switch pressed state
+ * @param switchPressed     will be filled with SwitchNotPressed or SwitchPressed
  * @return true             true if the request and read completed successfully
  * @return false            false if the request, read, or decode fails
  */
@@ -85,14 +85,14 @@ bool SenseKitThumbPointer::getFormattedValues(float* formattedXAxis, float* form
         return false;
     }
 
-    *formattedXAxis = NAN;
-    *formattedYAxis = NAN;
-    *switchPressed = 0xFF;
+    *formattedXAxis = FormattedPositionFailed;
+    *formattedYAxis = FormattedPositionFailed;
+    *switchPressed = SwitchStateFailed;
 
     uint8_t buffer[FormattedDataBytes];
     size_t numOfBytesRead = 0;
-    float formattedXAxisRead = NAN;
-    float formattedYAxisRead = NAN;
+    float formattedXAxisRead = FormattedPositionFailed;
+    float formattedYAxisRead = FormattedPositionFailed;
 
     bool success = this->getFormattedData(FormattedDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -126,17 +126,17 @@ bool SenseKitThumbPointer::getFormattedValues(float* formattedXAxis, float* form
 /**
  * @brief requests the formatted X axis position from the device
  *
- * @return formatted X axis reading, or NAN if the request fails
+ * @return formatted X axis reading, or FormattedPositionFailed if the request fails
  */
 float SenseKitThumbPointer::getFormattedXPosition(void) {
-    float formattedXAxis = NAN;
-    float formattedYAxis = NAN;
-    uint8_t switchPressed = 0xFF;
+    float formattedXAxis = FormattedPositionFailed;
+    float formattedYAxis = FormattedPositionFailed;
+    uint8_t switchPressed = SwitchStateFailed;
 
     bool success = this->getFormattedValues(&formattedXAxis, &formattedYAxis, &switchPressed);
 
     if (success == false) {
-        return NAN;
+        return FormattedPositionFailed;
     }
 
     return formattedXAxis;
@@ -145,17 +145,17 @@ float SenseKitThumbPointer::getFormattedXPosition(void) {
 /**
  * @brief requests the formatted Y axis position from the device
  *
- * @return formatted Y axis reading, or NAN if the request fails
+ * @return formatted Y axis reading, or FormattedPositionFailed if the request fails
  */
 float SenseKitThumbPointer::getFormattedYPosition(void) {
-    float formattedXAxis = NAN;
-    float formattedYAxis = NAN;
-    uint8_t switchPressed = 0xFF;
+    float formattedXAxis = FormattedPositionFailed;
+    float formattedYAxis = FormattedPositionFailed;
+    uint8_t switchPressed = SwitchStateFailed;
 
     bool success = this->getFormattedValues(&formattedXAxis, &formattedYAxis, &switchPressed);
 
     if (success == false) {
-        return NAN;
+        return FormattedPositionFailed;
     }
 
     return formattedYAxis;
@@ -164,17 +164,17 @@ float SenseKitThumbPointer::getFormattedYPosition(void) {
 /**
  * @brief requests the formatted switch pressed state from the device
  *
- * @return switch pressed state, or 0xFF if the request fails
+ * @return SwitchNotPressed, SwitchPressed, or SwitchStateFailed if the request fails
  */
 uint8_t SenseKitThumbPointer::getFormattedSwitchPressed(void) {
-    float formattedXAxis = NAN;
-    float formattedYAxis = NAN;
-    uint8_t switchPressed = 0xFF;
+    float formattedXAxis = FormattedPositionFailed;
+    float formattedYAxis = FormattedPositionFailed;
+    uint8_t switchPressed = SwitchStateFailed;
 
     bool success = this->getFormattedValues(&formattedXAxis, &formattedYAxis, &switchPressed);
 
     if (success == false) {
-        return 0xFF;
+        return SwitchStateFailed;
     }
 
     return switchPressed;
@@ -185,7 +185,7 @@ uint8_t SenseKitThumbPointer::getFormattedSwitchPressed(void) {
  *
  * @param rawXAxis          will be filled with the raw X axis reading
  * @param rawYAxis          will be filled with the raw Y axis reading
- * @param rawSwitchPressed  will be filled with the raw switch state
+ * @param rawSwitchPressed  will be filled with SwitchNotPressed or SwitchPressed
  * @return true             true if the request and read completed successfully
  * @return false            false if the request, read, or decode fails
  */
@@ -194,14 +194,14 @@ bool SenseKitThumbPointer::getRawValues(uint16_t* rawXAxis, uint16_t* rawYAxis, 
         return false;
     }
 
-    *rawXAxis = 0xFFFF;
-    *rawYAxis = 0xFFFF;
-    *rawSwitchPressed = 0xFF;
+    *rawXAxis = RawPositionFailed;
+    *rawYAxis = RawPositionFailed;
+    *rawSwitchPressed = SwitchStateFailed;
 
     uint8_t buffer[RawDataBytes];
     size_t numOfBytesRead = 0;
-    uint16_t rawXAxisRead = 0xFFFF;
-    uint16_t rawYAxisRead = 0xFFFF;
+    uint16_t rawXAxisRead = RawPositionFailed;
+    uint16_t rawYAxisRead = RawPositionFailed;
 
     bool success = this->getRawData(RawDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -235,17 +235,17 @@ bool SenseKitThumbPointer::getRawValues(uint16_t* rawXAxis, uint16_t* rawYAxis, 
 /**
  * @brief requests the raw X axis position from the device
  *
- * @return raw X axis reading, or 0xFFFF if the request fails
+ * @return raw X axis reading, or RawPositionFailed if the request fails
  */
 uint16_t SenseKitThumbPointer::getRawXPosition(void) {
-    uint16_t rawXAxis = 0xFFFF;
-    uint16_t rawYAxis = 0xFFFF;
-    uint8_t rawSwitchPressed = 0xFF;
+    uint16_t rawXAxis = RawPositionFailed;
+    uint16_t rawYAxis = RawPositionFailed;
+    uint8_t rawSwitchPressed = SwitchStateFailed;
 
     bool success = this->getRawValues(&rawXAxis, &rawYAxis, &rawSwitchPressed);
 
     if (success == false) {
-        return 0xFFFF;
+        return RawPositionFailed;
     }
 
     return rawXAxis;
@@ -254,17 +254,17 @@ uint16_t SenseKitThumbPointer::getRawXPosition(void) {
 /**
  * @brief requests the raw Y axis position from the device
  *
- * @return raw Y axis reading, or 0xFFFF if the request fails
+ * @return raw Y axis reading, or RawPositionFailed if the request fails
  */
 uint16_t SenseKitThumbPointer::getRawYPosition(void) {
-    uint16_t rawXAxis = 0xFFFF;
-    uint16_t rawYAxis = 0xFFFF;
-    uint8_t rawSwitchPressed = 0xFF;
+    uint16_t rawXAxis = RawPositionFailed;
+    uint16_t rawYAxis = RawPositionFailed;
+    uint8_t rawSwitchPressed = SwitchStateFailed;
 
     bool success = this->getRawValues(&rawXAxis, &rawYAxis, &rawSwitchPressed);
 
     if (success == false) {
-        return 0xFFFF;
+        return RawPositionFailed;
     }
 
     return rawYAxis;
@@ -273,17 +273,17 @@ uint16_t SenseKitThumbPointer::getRawYPosition(void) {
 /**
  * @brief requests the raw switch pressed state from the device
  *
- * @return raw switch state, or 0xFF if the request fails
+ * @return SwitchNotPressed, SwitchPressed, or SwitchStateFailed if the request fails
  */
 uint8_t SenseKitThumbPointer::getRawSwitchPressed(void) {
-    uint16_t rawXAxis = 0xFFFF;
-    uint16_t rawYAxis = 0xFFFF;
-    uint8_t rawSwitchPressed = 0xFF;
+    uint16_t rawXAxis = RawPositionFailed;
+    uint16_t rawYAxis = RawPositionFailed;
+    uint8_t rawSwitchPressed = SwitchStateFailed;
 
     bool success = this->getRawValues(&rawXAxis, &rawYAxis, &rawSwitchPressed);
 
     if (success == false) {
-        return 0xFF;
+        return SwitchStateFailed;
     }
 
     return rawSwitchPressed;
