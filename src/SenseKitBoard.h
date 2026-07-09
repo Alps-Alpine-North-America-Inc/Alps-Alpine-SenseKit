@@ -53,6 +53,9 @@ class SenseKitBoard {
 
 public:
 
+    static constexpr uint8_t DataReadyFailed       = 0xFF;
+    static constexpr uint8_t FirmwareVersionFailed = 0xFF;
+
     /**
      * @brief constructor
      *
@@ -104,7 +107,7 @@ public:
     /**
      * @brief requests the data ready byte from the device
      *
-     * @param dataReadyByte     will be filled with the returned data ready byte
+     * @param dataReadyByte     will be filled with the returned data ready byte, or DataReadyFailed if the request fails
      * @return true             true if the request and read completed successfully
      * @return false            false if the request or read fails
      */
@@ -113,8 +116,8 @@ public:
     /**
      * @brief requests the firmware version from the device
      *
-     * @param major     will be filled with the returned major version
-     * @param minor     will be filled with the returned minor version
+     * @param major     will be filled with the returned major version, or FirmwareVersionFailed if the request fails
+     * @param minor     will be filled with the returned minor version, or FirmwareVersionFailed if the request fails
      * @return true     true if the request and read completed successfully
      * @return false    false if the request or read fails
      */

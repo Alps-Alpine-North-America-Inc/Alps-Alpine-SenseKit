@@ -69,6 +69,8 @@ DefaultI2CAddress                       LITERAL1
 DeviceID                                LITERAL1
 FormattedDataBytes                      LITERAL1
 RawDataBytes                            LITERAL1
+DataReadyFailed                         LITERAL1
+FirmwareVersionFailed                   LITERAL1
 NoPoleDetected                          LITERAL1
 SouthPoleDetected                       LITERAL1
 NorthPoleDetected                       LITERAL1

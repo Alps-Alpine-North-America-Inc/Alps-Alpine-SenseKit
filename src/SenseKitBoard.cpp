@@ -100,7 +100,7 @@ bool SenseKitBoard::getRawData(size_t numOfBytesToRequest, uint8_t* buffer, size
 /**
  * @brief requests the data ready byte from the device
  *
- * @param dataReadyByte     will be filled with the returned data ready byte
+ * @param dataReadyByte     will be filled with the returned data ready byte, or DataReadyFailed if the request fails
  * @return true             true if the request and read completed successfully
  * @return false            false if the request or read fails
  */
@@ -108,6 +108,8 @@ bool SenseKitBoard::getDataReady(uint8_t* dataReadyByte) {
     if (dataReadyByte == nullptr) {
         return false;
     }
+
+    *dataReadyByte = DataReadyFailed;
 
     uint8_t response[1];
     size_t numOfBytesToRequest = 1;
@@ -127,8 +129,8 @@ bool SenseKitBoard::getDataReady(uint8_t* dataReadyByte) {
 /**
  * @brief requests the firmware version from the device
  *
- * @param major     will be filled with the returned major version
- * @param minor     will be filled with the returned minor version
+ * @param major     will be filled with the returned major version, or FirmwareVersionFailed if the request fails
+ * @param minor     will be filled with the returned minor version, or FirmwareVersionFailed if the request fails
  * @return true     true if the request and read completed successfully
  * @return false    false if the request or read fails
  */
@@ -136,6 +138,9 @@ bool SenseKitBoard::getVersion(uint8_t* major, uint8_t* minor) {
     if ((major == nullptr) || (minor == nullptr)) {
         return false;
     }
+
+    *major = FirmwareVersionFailed;
+    *minor = FirmwareVersionFailed;
 
     uint8_t response[2];
     size_t numOfBytesToRequest = 2;
