@@ -55,7 +55,13 @@ class SenseKitResistivePositionSensor : public SenseKitBoard {
 
 public:
 
-    static constexpr uint8_t  DefaultI2CAddress  = 0x5C;
+    enum I2CAddress : uint8_t {
+        DefaultI2CAddress   = 0x5C,
+        AlternateI2CAddress1 = 0x5D,
+        AlternateI2CAddress2 = 0x5E,
+        AlternateI2CAddress3 = 0x5F
+    };
+
     static constexpr uint8_t  DeviceID           = 0x06;
     static constexpr size_t   FormattedDataBytes = 2;
     static constexpr size_t   RawDataBytes       = 2;
@@ -66,7 +72,7 @@ public:
      * @brief constructor
      *
      */
-    SenseKitResistivePositionSensor(uint8_t i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
+    SenseKitResistivePositionSensor(I2CAddress i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
 
     /**
      * @brief destroy the SenseKitResistivePositionSensor object

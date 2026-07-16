@@ -55,7 +55,13 @@ class SenseKitThumbPointer : public SenseKitBoard {
 
 public:
 
-    static constexpr uint8_t  DefaultI2CAddress       = 0x62;
+    enum I2CAddress : uint8_t {
+        DefaultI2CAddress   = 0x62,
+        AlternateI2CAddress1 = 0x63,
+        AlternateI2CAddress2 = 0x64,
+        AlternateI2CAddress3 = 0x65
+    };
+
     static constexpr uint8_t  DeviceID                = 0x01;
     static constexpr size_t   FormattedDataBytes      = 9;
     static constexpr size_t   RawDataBytes            = 5;
@@ -83,7 +89,7 @@ public:
      * @brief constructor
      *
      */
-    SenseKitThumbPointer(uint8_t i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
+    SenseKitThumbPointer(I2CAddress i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
 
     /**
      * @brief destroy the SenseKitThumbPointer object

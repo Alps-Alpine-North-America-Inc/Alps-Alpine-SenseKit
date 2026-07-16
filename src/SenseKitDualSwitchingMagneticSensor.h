@@ -55,7 +55,13 @@ class SenseKitDualSwitchingMagneticSensor : public SenseKitBoard {
 
 public:
 
-    static constexpr uint8_t DefaultI2CAddress   = 0x20;
+    enum I2CAddress : uint8_t {
+        DefaultI2CAddress   = 0x20,
+        AlternateI2CAddress1 = 0x21,
+        AlternateI2CAddress2 = 0x22,
+        AlternateI2CAddress3 = 0x23
+    };
+
     static constexpr uint8_t DeviceID            = 0x0A;
     static constexpr size_t  FormattedDataBytes  = 1;
     static constexpr size_t  RawDataBytes        = 2;
@@ -84,7 +90,7 @@ public:
      * @brief constructor
      *
      */
-    SenseKitDualSwitchingMagneticSensor(uint8_t i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
+    SenseKitDualSwitchingMagneticSensor(I2CAddress i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
 
     /**
      * @brief destroy the SenseKitDualSwitchingMagneticSensor object

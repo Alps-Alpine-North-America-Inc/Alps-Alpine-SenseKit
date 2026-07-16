@@ -47,8 +47,8 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * @brief constructor
  *
  */
-SenseKitForceSensor::SenseKitForceSensor(uint8_t i2cAddress, TwoWire& wire)
-    : SenseKitBoard(i2cAddress, wire)
+SenseKitForceSensor::SenseKitForceSensor(I2CAddress i2cAddress, TwoWire& wire)
+    : SenseKitBoard((uint8_t)i2cAddress, wire)
 {
 }
 
