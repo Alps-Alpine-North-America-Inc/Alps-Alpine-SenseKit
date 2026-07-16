@@ -48,15 +48,29 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * @brief constructor
  *
  */
-SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(I2CAddress i2cAddress, TwoWire& wire)
-    : SenseKitBoard((uint8_t)i2cAddress, wire)
+SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(SensorVariant variant, TwoWire& wire)
+    : SenseKitResistivePositionSensor(variant,
+                                      (variant == VariantA) ? VariantADefaultI2CAddress : VariantBDefaultI2CAddress,
+                                      wire)
 {
 }
 
 /**
- * @brief checks whether the connected device identifies as a Resistive Position Sensor board
+ * @brief constructor
  *
- * @return true if the device ID matches the Resistive Position Sensor board; false if the device ID request fails or the returned ID does not match
+ */
+SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(SensorVariant variant,
+                                                                 I2CAddress i2cAddress,
+                                                                 TwoWire& wire)
+    : SenseKitBoard((uint8_t)i2cAddress, wire),
+      _variant(variant)
+{
+}
+
+/**
+ * @brief checks whether the connected device identifies as a supported Resistive Position Sensor board variant
+ *
+ * @return true if the device ID matches the configured Resistive Position Sensor board variant; false if the device ID request fails or the returned ID does not match the configured variant
  */
 bool SenseKitResistivePositionSensor::isConnected(void) {
     uint8_t deviceID = 0;
@@ -67,7 +81,20 @@ bool SenseKitResistivePositionSensor::isConnected(void) {
         return false;
     }
 
-    return (deviceID == DeviceID);
+    if (this->_variant == VariantA) {
+        return (deviceID == VariantADeviceID);
+    }
+
+    return (deviceID == VariantBDeviceID);
+}
+
+/**
+ * @brief returns the configured board population variant
+ *
+ * @return the configured sensor variant
+ */
+SensorVariant SenseKitResistivePositionSensor::getVariant(void) const {
+    return this->_variant;
 }
 
 /**

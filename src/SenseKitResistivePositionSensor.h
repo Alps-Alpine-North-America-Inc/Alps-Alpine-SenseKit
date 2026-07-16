@@ -47,7 +47,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 /**
- * @brief class for interacting with the Alps Alpine Resistive Position Sensor Board (Qwiic)
+ * @brief class for interacting with the Alps Alpine Resistive Position Sensor Board (Qwiic) with either supported sensor population variant
  *
  */
 class SenseKitResistivePositionSensor : public SenseKitBoard {
@@ -55,24 +55,47 @@ class SenseKitResistivePositionSensor : public SenseKitBoard {
 
 public:
 
-    enum I2CAddress : uint8_t {
-        DefaultI2CAddress   = 0x5C,
-        AlternateI2CAddress1 = 0x5D,
-        AlternateI2CAddress2 = 0x5E,
-        AlternateI2CAddress3 = 0x5F
+    enum SensorVariant : uint8_t {
+        VariantA = 1,
+        VariantB = 2
     };
 
-    static constexpr uint8_t  DeviceID           = 0x06;
-    static constexpr size_t   FormattedDataBytes = 2;
-    static constexpr size_t   RawDataBytes       = 2;
-    static constexpr uint16_t AngleReadFailed    = 0xFFFF;
-    static constexpr uint16_t RawPositionFailed  = 0xFFFF;
+    enum I2CAddress : uint8_t {
+        VariantBDefaultI2CAddress    = 0x58,
+        VariantBAlternateI2CAddress1 = 0x59,
+        VariantBAlternateI2CAddress2 = 0x5A,
+        VariantBAlternateI2CAddress3 = 0x5B,
+        VariantADefaultI2CAddress    = 0x5C,
+        VariantAAlternateI2CAddress1 = 0x5D,
+        VariantAAlternateI2CAddress2 = 0x5E,
+        VariantAAlternateI2CAddress3 = 0x5F
+    };
+
+    static constexpr uint8_t  VariantADeviceID           = 0x06;
+    static constexpr uint8_t  VariantBDeviceID           = 0x0B;
+    static constexpr size_t   FormattedDataBytes         = 2;
+    static constexpr size_t   RawDataBytes               = 2;
+    static constexpr uint16_t AngleReadFailed            = 0xFFFF;
+    static constexpr uint16_t RawPositionFailed          = 0xFFFF;
 
     /**
      * @brief constructor
      *
+     * @param variant expected board population variant. Uses that variant's default I2C address.
+     * @param wire I2C bus instance to use.
      */
-    SenseKitResistivePositionSensor(I2CAddress i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
+    SenseKitResistivePositionSensor(SensorVariant variant, TwoWire& wire = Wire);
+
+    /**
+     * @brief constructor
+     *
+     * @param variant expected board population variant.
+     * @param i2cAddress I2C address of the board.
+     * @param wire I2C bus instance to use.
+     */
+    SenseKitResistivePositionSensor(SensorVariant variant,
+                                    I2CAddress i2cAddress,
+                                    TwoWire& wire = Wire);
 
     /**
      * @brief destroy the SenseKitResistivePositionSensor object
@@ -81,16 +104,24 @@ public:
     ~SenseKitResistivePositionSensor() override = default;
 
     /**
-     * @brief checks whether the connected device identifies as a Resistive Position Sensor board
+     * @brief checks whether the connected device identifies as a supported Resistive Position Sensor board variant
      *
-     * @return true if the device ID matches the Resistive Position Sensor board; false if the device ID request fails or the returned ID does not match
+     * @return true if the device ID matches the configured Resistive Position Sensor board variant; false if the device ID request fails or the returned ID does not match the configured variant
      */
     bool isConnected(void);
+
+    /**
+     * @brief returns the configured board population variant
+     *
+     * @return the configured sensor variant
+     */
+    SensorVariant getVariant(void) const;
 
     /**
      * @brief requests formatted resistive position sensor values from the device
      *
      * @param angleDegrees  will be filled with the angle position reading in degrees, or AngleReadFailed if the method fails
+     *                      Variant A reports 0 to 260 degrees and Variant B reports 0 to 320 degrees
      * @return true if the request and read completed successfully; false if angleDegrees is invalid or the request, read, or decode fails
      */
     bool getFormattedValues(uint16_t* angleDegrees);
@@ -98,7 +129,7 @@ public:
     /**
      * @brief requests the angle position reading from the device
      *
-     * @return angle position reading in degrees, or AngleReadFailed if the request fails
+     * @return angle position reading in degrees, or AngleReadFailed if the request fails. Variant A reports 0 to 260 degrees and Variant B reports 0 to 320 degrees
      */
     uint16_t getAngle(void);
 
@@ -116,6 +147,10 @@ public:
      * @return raw position reading, or RawPositionFailed if the request fails
      */
     uint16_t getRawPosition(void);
+
+protected:
+
+    SensorVariant _variant;
 
 };
 

@@ -6,6 +6,7 @@ SenseKitDualSwitchingMagneticSensor     KEYWORD1
 SenseKitForceSensor                     KEYWORD1
 DetectedMagneticPole                    KEYWORD1
 I2CAddress                              KEYWORD1
+SensorVariant                           KEYWORD1
 FirmwareVersion                         KEYWORD1
 FormattedValues                         KEYWORD1
 RawValues                               KEYWORD1
@@ -36,9 +37,10 @@ performBuiltInCalibration               KEYWORD2
 # SenseKitResistivePositionSensor
 isConnected                             KEYWORD2
 getFormattedValues                      KEYWORD2
-getRawValues                            KEYWORD2
 getAngle                                KEYWORD2
+getRawValues                            KEYWORD2
 getRawPosition                          KEYWORD2
+getVariant                              KEYWORD2
 
 # SenseKitForceSensor
 isConnected                             KEYWORD2
@@ -70,11 +72,22 @@ SenseKitProtocolGetFirmwareVersion      LITERAL1
 SenseKitProtocolPerformCalibration      LITERAL1
 SenseKitProtocolEnterDFU                LITERAL1
 
-DefaultI2CAddress                       LITERAL1
 AlternateI2CAddress1                    LITERAL1
 AlternateI2CAddress2                    LITERAL1
 AlternateI2CAddress3                    LITERAL1
+VariantA                                LITERAL1
+VariantB                                LITERAL1
+VariantBDefaultI2CAddress               LITERAL1
+VariantBAlternateI2CAddress1            LITERAL1
+VariantBAlternateI2CAddress2            LITERAL1
+VariantBAlternateI2CAddress3            LITERAL1
+VariantADefaultI2CAddress               LITERAL1
+VariantAAlternateI2CAddress1            LITERAL1
+VariantAAlternateI2CAddress2            LITERAL1
+VariantAAlternateI2CAddress3            LITERAL1
 DeviceID                                LITERAL1
+VariantADeviceID                        LITERAL1
+VariantBDeviceID                        LITERAL1
 FormattedDataBytes                      LITERAL1
 RawDataBytes                            LITERAL1
 DataReadyFailed                         LITERAL1
