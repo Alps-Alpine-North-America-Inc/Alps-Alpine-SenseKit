@@ -64,7 +64,6 @@ constexpr uint8_t SenseKitProtocolGetFirmwareVersion = 0x05;
  * @brief request operation messages
  * 
  */
-constexpr uint8_t SenseKitProtocolPerformCalibration = 0x01;
 constexpr uint8_t SenseKitProtocolEnterDFU           = 0xFF;
 
 

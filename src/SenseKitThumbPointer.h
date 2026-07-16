@@ -65,6 +65,8 @@ public:
     static constexpr uint8_t  SwitchStateFailed       = 0xFF;
     static constexpr uint16_t RawPositionFailed       = 0xFFFF;
 
+    static constexpr uint8_t  SenseKitProtocolPerformCalibration = 0x01;
+
     /**
      * @brief constructor
      *
