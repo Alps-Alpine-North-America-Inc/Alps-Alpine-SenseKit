@@ -60,10 +60,12 @@ public:
     static constexpr size_t  FormattedDataBytes  = 1;
     static constexpr size_t  RawDataBytes        = 2;
 
-    static constexpr uint8_t NoPoleDetected      = 0x00;
-    static constexpr uint8_t SouthPoleDetected   = 0x01;
-    static constexpr uint8_t NorthPoleDetected   = 0x02;
-    static constexpr uint8_t PoleDetectionFailed = 0xFF;
+    enum DetectedMagneticPole : uint8_t {
+        NoPoleDetected      = 0x00,
+        SouthPoleDetected   = 0x01,
+        NorthPoleDetected   = 0x02,
+        PoleDetectionFailed = 0xFF
+    };
 
     /**
      * @note raw switch output values are active-low 
@@ -96,24 +98,24 @@ public:
     /**
      * @brief requests formatted magnetic sensor values from the device
      *
-     * @param detectedMagneticPole  will be filled with detected magnetic pole, or PoleDetectionFailed if the method fails
+     * @param detectedMagneticPole  will be filled with a DetectedMagneticPole value, or PoleDetectionFailed if the method fails
      * @return true                 true if the request and read completed successfully
      * @return false                false if detectedMagneticPole is invalid or the request or read fails
      */
-    bool getFormattedValues(uint8_t* detectedMagneticPole);
+    bool getFormattedValues(DetectedMagneticPole* detectedMagneticPole);
 
     /**
      * @brief requests the detected magnetic pole from the device
      *
-     * @return detected magnetic pole, or PoleDetectionFailed if the request fails
+     * @return detected magnetic pole as a DetectedMagneticPole value, or PoleDetectionFailed if the request fails
      */
-    uint8_t getDetectedMagneticPole(void);
+    DetectedMagneticPole getDetectedMagneticPole(void);
 
     /**
      * @brief requests raw magnetic sensor values from the device
      *
-     * @param southSwitchDetection  will be filled with the south switch detection value, or SwitchReadFailed if the method fails
-     * @param northSwitchDetection  will be filled with the north switch detection value, or SwitchReadFailed if the method fails
+     * @param southSwitchDetection  will be filled with SwitchDetected or SwitchNotDetected, or SwitchReadFailed if the method fails
+     * @param northSwitchDetection  will be filled with SwitchDetected or SwitchNotDetected, or SwitchReadFailed if the method fails
      * @return true                 true if the request and read completed successfully
      * @return false                false if parameters are invalid or the request or read fails
      */
