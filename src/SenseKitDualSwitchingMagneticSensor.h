@@ -75,6 +75,11 @@ public:
     static constexpr uint8_t SwitchNotDetected   = 0x01;
     static constexpr uint8_t SwitchReadFailed    = 0xFF;
 
+    struct RawValues {
+        uint8_t southSwitchDetection = SwitchReadFailed;
+        uint8_t northSwitchDetection = SwitchReadFailed;
+    };
+
     /**
      * @brief constructor
      *
@@ -120,6 +125,15 @@ public:
      * @return false                false if parameters are invalid or the request or read fails
      */
     bool getRawValues(uint8_t* southSwitchDetection, uint8_t* northSwitchDetection);
+
+    /**
+     * @brief requests raw magnetic sensor values from the device
+     *
+     * @param values    will be filled with the raw magnetic sensor values
+     * @return true     true if the request and read completed successfully
+     * @return false    false if parameters are invalid or the request or read fails
+     */
+    bool getRawValues(RawValues* values);
 
     /**
      * @brief requests the raw south switch detection value from the device

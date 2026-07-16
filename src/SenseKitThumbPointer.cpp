@@ -124,6 +124,27 @@ bool SenseKitThumbPointer::getFormattedValues(float* formattedXAxis, float* form
 }
 
 /**
+ * @brief requests formatted ThumbPointer values from the device
+ *
+ * @note formatted float values assume a 32-bit float representation on the target platform
+ *
+ * @param values    will be filled with the formatted ThumbPointer values
+ * @return true     true if the request and read completed successfully
+ * @return false    false if the request, read, or decode fails
+ */
+bool SenseKitThumbPointer::getFormattedValues(FormattedValues* values) {
+    if (values == nullptr) {
+        return false;
+    }
+
+    values->formattedXAxis = FormattedPositionFailed;
+    values->formattedYAxis = FormattedPositionFailed;
+    values->switchPressed = SwitchStateFailed;
+
+    return this->getFormattedValues(&values->formattedXAxis, &values->formattedYAxis, &values->switchPressed);
+}
+
+/**
  * @brief requests the formatted X axis position from the device
  *
  * @return formatted X axis reading, or FormattedPositionFailed if the request fails
@@ -230,6 +251,25 @@ bool SenseKitThumbPointer::getRawValues(uint16_t* rawXAxis, uint16_t* rawYAxis, 
     *rawSwitchPressed = buffer[4];
 
     return true;
+}
+
+/**
+ * @brief requests raw ThumbPointer values from the device
+ *
+ * @param values    will be filled with the raw ThumbPointer values
+ * @return true     true if the request and read completed successfully
+ * @return false    false if the request, read, or decode fails
+ */
+bool SenseKitThumbPointer::getRawValues(RawValues* values) {
+    if (values == nullptr) {
+        return false;
+    }
+
+    values->rawXAxis = RawPositionFailed;
+    values->rawYAxis = RawPositionFailed;
+    values->rawSwitchPressed = SwitchStateFailed;
+
+    return this->getRawValues(&values->rawXAxis, &values->rawYAxis, &values->rawSwitchPressed);
 }
 
 /**

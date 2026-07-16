@@ -159,6 +159,24 @@ bool SenseKitBoard::getVersion(uint8_t* major, uint8_t* minor) {
 }
 
 /**
+ * @brief requests the firmware version from the device
+ *
+ * @param version   will be filled with the returned firmware version, or FirmwareVersionFailed values if the request fails
+ * @return true     true if the request and read completed successfully
+ * @return false    false if the request or read fails
+ */
+bool SenseKitBoard::getVersion(FirmwareVersion* version) {
+    if (version == nullptr) {
+        return false;
+    }
+
+    version->major = FirmwareVersionFailed;
+    version->minor = FirmwareVersionFailed;
+
+    return this->getVersion(&version->major, &version->minor);
+}
+
+/**
  * @brief requests the device to enter DFU mode
  *
  * @return true     true if the request was written successfully

@@ -156,6 +156,24 @@ bool SenseKitDualSwitchingMagneticSensor::getRawValues(uint8_t* southSwitchDetec
 }
 
 /**
+ * @brief requests raw magnetic sensor values from the device
+ *
+ * @param values    will be filled with the raw magnetic sensor values
+ * @return true     true if the request and read completed successfully
+ * @return false    false if parameters are invalid or the request or read fails
+ */
+bool SenseKitDualSwitchingMagneticSensor::getRawValues(RawValues* values) {
+    if (values == nullptr) {
+        return false;
+    }
+
+    values->southSwitchDetection = SwitchReadFailed;
+    values->northSwitchDetection = SwitchReadFailed;
+
+    return this->getRawValues(&values->southSwitchDetection, &values->northSwitchDetection);
+}
+
+/**
  * @brief requests the raw south switch detection value from the device
  *
  * @return true if the south switch detects a magnetic pole, false if not detected or the request fails

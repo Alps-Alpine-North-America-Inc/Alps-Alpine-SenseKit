@@ -67,6 +67,18 @@ public:
 
     static constexpr uint8_t  SenseKitProtocolPerformCalibration = 0x01;
 
+    struct FormattedValues {
+        float formattedXAxis = FormattedPositionFailed;
+        float formattedYAxis = FormattedPositionFailed;
+        uint8_t switchPressed = SwitchStateFailed;
+    };
+
+    struct RawValues {
+        uint16_t rawXAxis = RawPositionFailed;
+        uint16_t rawYAxis = RawPositionFailed;
+        uint8_t rawSwitchPressed = SwitchStateFailed;
+    };
+
     /**
      * @brief constructor
      *
@@ -101,6 +113,17 @@ public:
     bool getFormattedValues(float*   formattedXAxis,
                             float*   formattedYAxis,
                             uint8_t* switchPressed);
+
+    /**
+     * @brief requests formatted ThumbPointer values from the device
+     *
+     * @note formatted float values assume a 32-bit float representation on the target platform
+     *
+     * @param values    will be filled with the formatted ThumbPointer values
+     * @return true     true if the request and read completed successfully
+     * @return false    false if the request, read, or decode fails
+     */
+    bool getFormattedValues(FormattedValues* values);
 
     /**
      * @brief requests the formatted X axis position from the device
@@ -139,6 +162,15 @@ public:
     bool getRawValues(uint16_t* rawXAxis,
                       uint16_t* rawYAxis,
                       uint8_t*  rawSwitchPressed);
+
+    /**
+     * @brief requests raw ThumbPointer values from the device
+     *
+     * @param values    will be filled with the raw ThumbPointer values
+     * @return true     true if the request and read completed successfully
+     * @return false    false if the request, read, or decode fails
+     */
+    bool getRawValues(RawValues* values);
 
     /**
      * @brief requests the raw X axis position from the device

@@ -5,6 +5,9 @@ SenseKitResistivePositionSensor         KEYWORD1
 SenseKitDualSwitchingMagneticSensor     KEYWORD1
 SenseKitForceSensor                     KEYWORD1
 DetectedMagneticPole                    KEYWORD1
+FirmwareVersion                         KEYWORD1
+FormattedValues                         KEYWORD1
+RawValues                               KEYWORD1
 
 
 # methods and functions (KEYWORD2)

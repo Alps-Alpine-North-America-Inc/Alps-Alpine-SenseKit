@@ -56,6 +56,11 @@ public:
     static constexpr uint8_t DataReadyFailed       = 0xFF;
     static constexpr uint8_t FirmwareVersionFailed = 0xFF;
 
+    struct FirmwareVersion {
+        uint8_t major = FirmwareVersionFailed;
+        uint8_t minor = FirmwareVersionFailed;
+    };
+
     /**
      * @brief constructor
      *
@@ -122,6 +127,15 @@ public:
      * @return false    false if the request or read fails
      */
     bool getVersion(uint8_t* major, uint8_t* minor);
+
+    /**
+     * @brief requests the firmware version from the device
+     *
+     * @param version   will be filled with the returned firmware version, or FirmwareVersionFailed values if the request fails
+     * @return true     true if the request and read completed successfully
+     * @return false    false if the request or read fails
+     */
+    bool getVersion(FirmwareVersion* version);
 
     /**
      * @brief requests the device to enter DFU mode
