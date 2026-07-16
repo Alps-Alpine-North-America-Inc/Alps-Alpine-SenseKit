@@ -56,8 +56,7 @@ SenseKitThumbPointer::SenseKitThumbPointer(uint8_t i2cAddress, TwoWire& wire)
 /**
  * @brief checks whether the connected device identifies as a ThumbPointer HMI board
  *
- * @return true     true if the device ID matches the ThumbPointer HMI board
- * @return false    false if the device ID request fails or the returned ID does not match
+ * @return true if the device ID matches the ThumbPointer HMI board; false if the device ID request fails or the returned ID does not match
  */
 bool SenseKitThumbPointer::isConnected(void) {
     uint8_t deviceID = 0;
@@ -77,8 +76,7 @@ bool SenseKitThumbPointer::isConnected(void) {
  * @param formattedXAxis    will be filled with the formatted X axis reading
  * @param formattedYAxis    will be filled with the formatted Y axis reading
  * @param switchPressed     will be filled with SwitchNotPressed or SwitchPressed
- * @return true             true if the request and read completed successfully
- * @return false            false if the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if the request, read, or decode fails
  */
 bool SenseKitThumbPointer::getFormattedValues(float* formattedXAxis, float* formattedYAxis, uint8_t* switchPressed) {
     if ((formattedXAxis == nullptr) || (formattedYAxis == nullptr) || (switchPressed == nullptr)) {
@@ -129,8 +127,7 @@ bool SenseKitThumbPointer::getFormattedValues(float* formattedXAxis, float* form
  * @note formatted float values assume a 32-bit float representation on the target platform
  *
  * @param values    will be filled with the formatted ThumbPointer values
- * @return true     true if the request and read completed successfully
- * @return false    false if the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if the request, read, or decode fails
  */
 bool SenseKitThumbPointer::getFormattedValues(FormattedValues* values) {
     if (values == nullptr) {
@@ -207,8 +204,7 @@ uint8_t SenseKitThumbPointer::getFormattedSwitchPressed(void) {
  * @param rawXAxis          will be filled with the raw X axis reading
  * @param rawYAxis          will be filled with the raw Y axis reading
  * @param rawSwitchPressed  will be filled with SwitchNotPressed or SwitchPressed
- * @return true             true if the request and read completed successfully
- * @return false            false if the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if the request, read, or decode fails
  */
 bool SenseKitThumbPointer::getRawValues(uint16_t* rawXAxis, uint16_t* rawYAxis, uint8_t* rawSwitchPressed) {
     if ((rawXAxis == nullptr) || (rawYAxis == nullptr) || (rawSwitchPressed == nullptr)) {
@@ -257,8 +253,7 @@ bool SenseKitThumbPointer::getRawValues(uint16_t* rawXAxis, uint16_t* rawYAxis, 
  * @brief requests raw ThumbPointer values from the device
  *
  * @param values    will be filled with the raw ThumbPointer values
- * @return true     true if the request and read completed successfully
- * @return false    false if the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if the request, read, or decode fails
  */
 bool SenseKitThumbPointer::getRawValues(RawValues* values) {
     if (values == nullptr) {
@@ -332,8 +327,7 @@ uint8_t SenseKitThumbPointer::getRawSwitchPressed(void) {
 /**
  * @brief requests the device to perform built-in center calibration
  *
- * @return true     true if the request was written successfully
- * @return false    false if the write fails
+ * @return true if the request was written successfully; false if the write fails
  */
 bool SenseKitThumbPointer::performBuiltInCalibration(void) {
     return this->requestOperation(SenseKitProtocolPerformCalibration);

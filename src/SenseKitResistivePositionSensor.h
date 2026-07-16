@@ -77,8 +77,7 @@ public:
     /**
      * @brief checks whether the connected device identifies as a Resistive Position Sensor board
      *
-     * @return true     true if the device ID matches the Resistive Position Sensor board
-     * @return false    false if the device ID request fails or the returned ID does not match
+     * @return true if the device ID matches the Resistive Position Sensor board; false if the device ID request fails or the returned ID does not match
      */
     bool isConnected(void);
 
@@ -86,8 +85,7 @@ public:
      * @brief requests formatted resistive position sensor values from the device
      *
      * @param angleDegrees  will be filled with the angle position reading in degrees, or AngleReadFailed if the method fails
-     * @return true         true if the request and read completed successfully
-     * @return false        false if angleDegrees is invalid or the request, read, or decode fails
+     * @return true if the request and read completed successfully; false if angleDegrees is invalid or the request, read, or decode fails
      */
     bool getFormattedValues(uint16_t* angleDegrees);
 
@@ -102,8 +100,7 @@ public:
      * @brief requests raw resistive position sensor values from the device
      *
      * @param positionReading   will be filled with the raw position reading, or RawPositionFailed if the method fails
-     * @return true             true if the request and read completed successfully
-     * @return false            false if positionReading is invalid or the request, read, or decode fails
+     * @return true if the request and read completed successfully; false if positionReading is invalid or the request, read, or decode fails
      */
     bool getRawValues(uint16_t* positionReading);
 

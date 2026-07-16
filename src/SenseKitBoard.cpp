@@ -76,8 +76,7 @@ void SenseKitBoard::begin(void) {
  * @param buffer                buffer to fill with returned data
  * @param bufferSize            size of buffer
  * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
- * @return true                 true if the request and read completed successfully
- * @return false                false if the request or read fails
+ * @return true if the request and read completed successfully; false if the request or read fails
  */
 bool SenseKitBoard::getFormattedData(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
     return this->requestData(SenseKitProtocolGetFormattedValues, numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
@@ -90,8 +89,7 @@ bool SenseKitBoard::getFormattedData(size_t numOfBytesToRequest, uint8_t* buffer
  * @param buffer                buffer to fill with returned data
  * @param bufferSize            size of buffer
  * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
- * @return true                 true if the request and read completed successfully
- * @return false                false if the request or read fails
+ * @return true if the request and read completed successfully; false if the request or read fails
  */
 bool SenseKitBoard::getRawData(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
     return this->requestData(SenseKitProtocolGetRawValues, numOfBytesToRequest, buffer, bufferSize, numOfBytesRead);
@@ -101,8 +99,7 @@ bool SenseKitBoard::getRawData(size_t numOfBytesToRequest, uint8_t* buffer, size
  * @brief requests the data ready byte from the device
  *
  * @param dataReadyByte     will be filled with the returned data ready byte, or DataReadyFailed if the request fails
- * @return true             true if the request and read completed successfully
- * @return false            false if the request or read fails
+ * @return true if the request and read completed successfully; false if the request or read fails
  */
 bool SenseKitBoard::getDataReady(uint8_t* dataReadyByte) {
     if (dataReadyByte == nullptr) {
@@ -131,8 +128,7 @@ bool SenseKitBoard::getDataReady(uint8_t* dataReadyByte) {
  *
  * @param major     will be filled with the returned major version, or FirmwareVersionFailed if the request fails
  * @param minor     will be filled with the returned minor version, or FirmwareVersionFailed if the request fails
- * @return true     true if the request and read completed successfully
- * @return false    false if the request or read fails
+ * @return true if the request and read completed successfully; false if the request or read fails
  */
 bool SenseKitBoard::getVersion(uint8_t* major, uint8_t* minor) {
     if ((major == nullptr) || (minor == nullptr)) {
@@ -162,8 +158,7 @@ bool SenseKitBoard::getVersion(uint8_t* major, uint8_t* minor) {
  * @brief requests the firmware version from the device
  *
  * @param version   will be filled with the returned firmware version, or FirmwareVersionFailed values if the request fails
- * @return true     true if the request and read completed successfully
- * @return false    false if the request or read fails
+ * @return true if the request and read completed successfully; false if the request or read fails
  */
 bool SenseKitBoard::getVersion(FirmwareVersion* version) {
     if (version == nullptr) {
@@ -179,8 +174,7 @@ bool SenseKitBoard::getVersion(FirmwareVersion* version) {
 /**
  * @brief requests the device to enter DFU mode
  *
- * @return true     true if the request was written successfully
- * @return false    false if the write fails
+ * @return true if the request was written successfully; false if the write fails
  */
 bool SenseKitBoard::enterDFU(void) {
     return this->requestOperation(SenseKitProtocolEnterDFU);
@@ -199,8 +193,7 @@ bool SenseKitBoard::enterDFU(void) {
  * @param buffer                buffer to fill with returned data
  * @param bufferSize            size of buffer
  * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
- * @return true                 true if the request and read completed successfully
- * @return false                false if the request or read fails
+ * @return true if the request and read completed successfully; false if the request or read fails
  */
 bool SenseKitBoard::requestData(uint8_t requestDataMessage, size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
     if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0) || (numOfBytesToRequest == 0)) {
@@ -224,8 +217,7 @@ bool SenseKitBoard::requestData(uint8_t requestDataMessage, size_t numOfBytesToR
  * @brief performs a request operation transaction
  *
  * @param requestOperationMessage   request operation message to send
- * @return true                     true if the request was written successfully
- * @return false                    false if the write fails
+ * @return true if the request was written successfully; false if the write fails
  */
 bool SenseKitBoard::requestOperation(uint8_t requestOperationMessage) {
     const uint8_t payload[] = { SenseKitProtocolRequestOperation, requestOperationMessage };
@@ -237,8 +229,7 @@ bool SenseKitBoard::requestOperation(uint8_t requestOperationMessage) {
  * @brief performs who am i request to get the device ID of a Qwiic connect module
  *
  * @param deviceID      will be filled with the returned device ID
- * @return true         true if successful
- * @return false        false if it fails at any point
+ * @return true if successful; false if it fails at any point
  */
 bool SenseKitBoard::getDeviceID(uint8_t* deviceID) {
     if (deviceID == nullptr) {
@@ -272,8 +263,7 @@ bool SenseKitBoard::getDeviceID(uint8_t* deviceID) {
  *
  * @param buffer    buffer containing at least 4 bytes
  * @param value     will be filled with the decoded float value
- * @return true     true if the value was decoded successfully
- * @return false    false if parameters are invalid or size of float isn't 4 bytes
+ * @return true if the value was decoded successfully; false if parameters are invalid or size of float isn't 4 bytes
  */
 bool SenseKitBoard::readFloatLittleEndian(const uint8_t* buffer, float* value) {
     if ((buffer == nullptr) || (value == nullptr)) {
@@ -299,8 +289,7 @@ bool SenseKitBoard::readFloatLittleEndian(const uint8_t* buffer, float* value) {
  *
  * @param buffer    buffer containing at least 2 bytes
  * @param value     will be filled with the decoded uint16_t value
- * @return true     true if the value was decoded successfully
- * @return false    false if parameters are invalid
+ * @return true if the value was decoded successfully; false if parameters are invalid
  */
 bool SenseKitBoard::readUint16LittleEndian(const uint8_t* buffer, uint16_t* value) {
     if ((buffer == nullptr) || (value == nullptr)) {
@@ -317,8 +306,7 @@ bool SenseKitBoard::readUint16LittleEndian(const uint8_t* buffer, uint16_t* valu
  *
  * @param buffer        uint8_t array of data to write
  * @param bufferSize    length of data to write
- * @return true         true if write was successful
- * @return false        false if transmission was unsuccessful or written bytes does not equal length
+ * @return true if write was successful; false if transmission was unsuccessful or written bytes does not equal length
  */
 bool SenseKitBoard::writeBytes(const uint8_t* buffer, size_t bufferSize) {
     if ((buffer == nullptr) || (bufferSize == 0)) {
@@ -350,8 +338,7 @@ bool SenseKitBoard::writeBytes(const uint8_t* buffer, size_t bufferSize) {
  * @param bufferSize            size of buffer
  * @param numOfBytesRead        actual number of bytes read. may differ from numOfBytesToRequest
  *
- * @return true                 true if read completed successfully
- * @return false                false if parameters are invalid, the request fails, a timeout occurs, or the expected number of bytes is not read
+ * @return true if read completed successfully; false if parameters are invalid, the request fails, a timeout occurs, or the expected number of bytes is not read
  */
 bool SenseKitBoard::readBytes(size_t numOfBytesToRequest, uint8_t* buffer, size_t bufferSize, size_t* numOfBytesRead) {
     if ((buffer == nullptr) || (numOfBytesRead == nullptr) || (bufferSize == 0) || (numOfBytesToRequest == 0)) {

@@ -56,8 +56,7 @@ SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(uint8_t i2cAddr
 /**
  * @brief checks whether the connected device identifies as a Resistive Position Sensor board
  *
- * @return true     true if the device ID matches the Resistive Position Sensor board
- * @return false    false if the device ID request fails or the returned ID does not match
+ * @return true if the device ID matches the Resistive Position Sensor board; false if the device ID request fails or the returned ID does not match
  */
 bool SenseKitResistivePositionSensor::isConnected(void) {
     uint8_t deviceID = 0;
@@ -75,8 +74,7 @@ bool SenseKitResistivePositionSensor::isConnected(void) {
  * @brief requests formatted resistive position sensor values from the device
  *
  * @param angleDegrees  will be filled with the angle position reading in degrees, or AngleReadFailed if method fails
- * @return true         true if the request and read completed successfully
- * @return false        false if angleDegrees is invalid or the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if angleDegrees is invalid or the request, read, or decode fails
  */
 bool SenseKitResistivePositionSensor::getFormattedValues(uint16_t* angleDegrees) {
     if (angleDegrees == nullptr) {
@@ -131,8 +129,7 @@ uint16_t SenseKitResistivePositionSensor::getAngle(void) {
  * @brief requests raw resistive position sensor values from the device
  *
  * @param positionReading   will be filled with the raw position reading, or RawPositionFailed if method fails
- * @return true             true if the request and read completed successfully
- * @return false            false if positionReading is invalid or the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if positionReading is invalid or the request, read, or decode fails
  */
 bool SenseKitResistivePositionSensor::getRawValues(uint16_t* positionReading) {
     if (positionReading == nullptr) {

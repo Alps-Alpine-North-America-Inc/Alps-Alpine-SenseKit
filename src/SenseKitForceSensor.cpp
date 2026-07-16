@@ -55,8 +55,7 @@ SenseKitForceSensor::SenseKitForceSensor(uint8_t i2cAddress, TwoWire& wire)
 /**
  * @brief checks whether the connected device identifies as a Force Sensor board
  *
- * @return true     true if the device ID matches the Force Sensor board
- * @return false    false if the device ID request fails or the returned ID does not match
+ * @return true if the device ID matches the Force Sensor board; false if the device ID request fails or the returned ID does not match
  */
 bool SenseKitForceSensor::isConnected(void) {
     uint8_t deviceID = 0;
@@ -74,8 +73,7 @@ bool SenseKitForceSensor::isConnected(void) {
  * @brief requests formatted force sensor values from the device
  *
  * @param forceN    will be filled with the force reading in newtons, or ForceFailed if method fails
- * @return true     true if the request and read completed successfully
- * @return false    false if forceN is invalid or the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if forceN is invalid or the request, read, or decode fails
  */
 bool SenseKitForceSensor::getFormattedValues(float* forceN) {
     if (forceN == nullptr) {
@@ -130,8 +128,7 @@ float SenseKitForceSensor::getForce(void) {
  * @brief requests raw force sensor values from the device
  *
  * @param rawForce   will be filled with the raw force reading (analog value), or RawForceFailed if method fails
- * @return true      true if the request and read completed successfully
- * @return false     false if rawForce is invalid or the request, read, or decode fails
+ * @return true if the request and read completed successfully; false if rawForce is invalid or the request, read, or decode fails
  */
 bool SenseKitForceSensor::getRawValues(uint16_t* rawForce) {
     if (rawForce == nullptr) {
