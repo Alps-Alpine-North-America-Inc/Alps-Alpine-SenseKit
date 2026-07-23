@@ -106,7 +106,7 @@ bool SenseKitDualSwitchingMagneticSensor::getFormattedValues(DetectedMagneticPol
  *
  * @return detected magnetic pole as a DetectedMagneticPole value, or PoleDetectionFailed if the request fails
  */
-DetectedMagneticPole SenseKitDualSwitchingMagneticSensor::getDetectedMagneticPole(void) {
+SenseKitDualSwitchingMagneticSensor::DetectedMagneticPole SenseKitDualSwitchingMagneticSensor::getDetectedMagneticPole(void) {
     DetectedMagneticPole detectedMagneticPole = PoleDetectionFailed;
 
     bool success = this->getFormattedValues(&detectedMagneticPole);

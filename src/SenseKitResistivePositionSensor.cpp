@@ -93,7 +93,7 @@ bool SenseKitResistivePositionSensor::isConnected(void) {
  *
  * @return the configured sensor variant
  */
-SensorVariant SenseKitResistivePositionSensor::getVariant(void) const {
+SenseKitResistivePositionSensor::SensorVariant SenseKitResistivePositionSensor::getVariant(void) const {
     return this->_variant;
 }
 
