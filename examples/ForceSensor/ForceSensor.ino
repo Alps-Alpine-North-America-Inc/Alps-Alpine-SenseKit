@@ -59,12 +59,12 @@ void loop() {
     Serial.println(forceN, 3);
   }
 
-  uint16_t rawForce;
-  if (sensor.getRawValues(&rawForce)) {
+  float rawForceVoltageV;
+  if (sensor.getRawValues(&rawForceVoltageV)) {
     // Raw force is the amplified differential analog reading from the board,
-    // represented by a 12-bit ADC value from 0 to 4095.
-    Serial.print("Raw amplifier reading (0-4095): ");
-    Serial.println(rawForce);
+    // in volts, with the current zero-calibration offset already applied.
+    Serial.print("Raw amplifier voltage (V): ");
+    Serial.println(rawForceVoltageV, 6);
   }
 
   delay(500);

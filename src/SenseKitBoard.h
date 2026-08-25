@@ -195,6 +195,15 @@ protected:
     static bool readUint16LittleEndian(const uint8_t* buffer, uint16_t* value);
 
     /**
+     * @brief writes a float to a buffer in little-endian IEEE 754 format
+     *
+     * @param value     value to encode
+     * @param buffer    buffer containing at least 4 bytes
+     * @return true if the value was encoded successfully; false if buffer is invalid or size of float isn't 4 bytes
+     */
+    static bool writeFloatLittleEndian(float value, uint8_t* buffer);
+
+    /**
      * @brief writes data to I2C device at address given in constructor
      *
      * @param buffer        uint8_t array of data to write

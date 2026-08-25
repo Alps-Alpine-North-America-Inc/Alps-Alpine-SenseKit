@@ -48,6 +48,10 @@ getFormattedValues                      KEYWORD2
 getRawValues                            KEYWORD2
 getForce                                KEYWORD2
 getRawForce                             KEYWORD2
+getCalibrationValues                    KEYWORD2
+performZeroCalibration                  KEYWORD2
+performSpanCalibration                  KEYWORD2
+setCalibrationValues                    KEYWORD2
 
 # SenseKitDualSwitchingMagneticSensor
 isConnected                             KEYWORD2
@@ -69,6 +73,7 @@ SenseKitProtocolGetFormattedValues      LITERAL1
 SenseKitProtocolGetRawValues            LITERAL1
 SenseKitProtocolGetDataReady            LITERAL1
 SenseKitProtocolGetFirmwareVersion      LITERAL1
+SenseKitProtocolGetCalibrationValues    LITERAL1
 SenseKitProtocolPerformCalibration      LITERAL1
 SenseKitProtocolEnterDFU                LITERAL1
 
@@ -107,3 +112,7 @@ RawPositionFailed                       LITERAL1
 AngleReadFailed                         LITERAL1
 ForceFailed                             LITERAL1
 RawForceFailed                          LITERAL1
+CalibrationDataBytes                    LITERAL1
+PerformZeroCalibrationOperation         LITERAL1
+PerformSpanCalibrationOperation         LITERAL1
+SetCalibrationValuesOperation           LITERAL1

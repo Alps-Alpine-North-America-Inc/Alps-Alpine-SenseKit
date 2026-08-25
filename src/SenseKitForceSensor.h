@@ -64,9 +64,22 @@ public:
 
     static constexpr uint8_t  DeviceID           = 0x05;
     static constexpr size_t   FormattedDataBytes = 4;
-    static constexpr size_t   RawDataBytes       = 2;
+    static constexpr size_t   RawDataBytes       = 4;
+    static constexpr size_t   CalibrationDataBytes = 13;
     static constexpr float    ForceFailed        = NAN;
-    static constexpr uint16_t RawForceFailed     = 0xFFFF;
+    static constexpr float    RawForceFailed     = NAN;
+
+    static constexpr uint8_t PerformZeroCalibrationOperation = 0x01;
+    static constexpr uint8_t PerformSpanCalibrationOperation = 0x02;
+    static constexpr uint8_t SetCalibrationValuesOperation   = 0x03;
+    static constexpr uint8_t SenseKitProtocolGetCalibrationValues = 0x06;
+
+    struct CalibrationValues {
+        float slopeNPerV = NAN;
+        float offsetN = NAN;
+        float zeroReferenceV = NAN;
+        bool isSpanCalibrationValid = false;
+    };
 
     /**
      * @brief constructor
@@ -109,17 +122,54 @@ public:
     /**
      * @brief requests raw force sensor values from the device
      *
-     * @param rawForce   will be filled with the raw force reading (analog value), or RawForceFailed if method fails
-     * @return true if the request and read completed successfully; false if rawForce is invalid or the request, read, or decode fails
+     * @param rawForceVoltageV   will be filled with the zero-offset-adjusted amplifier reading in volts, or RawForceFailed if method fails
+     * @return true if the request and read completed successfully; false if rawForceVoltageV is invalid or the request, read, or decode fails
      */
-    bool getRawValues(uint16_t* rawForce);
+    bool getRawValues(float* rawForceVoltageV);
 
     /**
      * @brief requests the raw force reading (analog value) from the device
      *
-     * @return raw force reading, or RawForceFailed if the request fails
+     * @return zero-offset-adjusted amplifier reading in volts, or RawForceFailed if the request fails
      */
-    uint16_t getRawForce(void);
+    float getRawForce(void);
+
+    /**
+     * @brief requests the calibration values currently used by the board
+     *
+     * @param values    will be filled with the current calibration values
+     * @return true if the request and read completed successfully; false if values is invalid or the request, read, or decode fails
+     */
+    bool getCalibrationValues(CalibrationValues* values);
+
+    /**
+     * @brief requests zero calibration with the sensor unloaded and stationary
+     *
+     * @note wait for getDataReady() to return 0x01 before sending another request. This clears span calibration.
+     *
+     * @return true if the request was written successfully; false if the write fails
+     */
+    bool performZeroCalibration(void);
+
+    /**
+     * @brief requests span calibration using a steadily applied known force
+     *
+     * @note call performZeroCalibration() first and wait for the board to become ready. The application note recommends 7 N to 10 N.
+     *
+     * @param knownForceN    known applied force in newtons; must be finite and greater than zero
+     * @return true if the request was written successfully; false if knownForceN is invalid or the write fails
+     */
+    bool performSpanCalibration(float knownForceN);
+
+    /**
+     * @brief sets externally saved calibration values for the board to use
+     *
+     * @note wait for getDataReady() to return 0x01 before sending another request.
+     *
+     * @param values    calibration values to apply; all float fields must be finite
+     * @return true if the request was written successfully; false if values are invalid or the write fails
+     */
+    bool setCalibrationValues(const CalibrationValues& values);
 
 };
 

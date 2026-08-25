@@ -36,6 +36,9 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
 #include "SenseKitForceSensor.h"
+#include "SenseKitProtocol.h"
+
+#include <math.h>
 
 
 /**
@@ -127,19 +130,19 @@ float SenseKitForceSensor::getForce(void) {
 /**
  * @brief requests raw force sensor values from the device
  *
- * @param rawForce   will be filled with the raw force reading (analog value), or RawForceFailed if method fails
- * @return true if the request and read completed successfully; false if rawForce is invalid or the request, read, or decode fails
+ * @param rawForceVoltageV   will be filled with the zero-offset-adjusted amplifier reading in volts, or RawForceFailed if method fails
+ * @return true if the request and read completed successfully; false if rawForceVoltageV is invalid or the request, read, or decode fails
  */
-bool SenseKitForceSensor::getRawValues(uint16_t* rawForce) {
-    if (rawForce == nullptr) {
+bool SenseKitForceSensor::getRawValues(float* rawForceVoltageV) {
+    if (rawForceVoltageV == nullptr) {
         return false;
     }
 
-    *rawForce = RawForceFailed;
+    *rawForceVoltageV = RawForceFailed;
 
     uint8_t buffer[RawDataBytes];
     size_t numOfBytesRead = 0;
-    uint16_t rawForceRead = RawForceFailed;
+    float rawForceVoltageVRead = RawForceFailed;
 
     bool success = this->getRawData(RawDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
 
@@ -151,13 +154,13 @@ bool SenseKitForceSensor::getRawValues(uint16_t* rawForce) {
         return false;
     }
 
-    success = readUint16LittleEndian(buffer, &rawForceRead);
+    success = readFloatLittleEndian(buffer, &rawForceVoltageVRead);
 
     if (success == false) {
         return false;
     }
 
-    *rawForce = rawForceRead;
+    *rawForceVoltageV = rawForceVoltageVRead;
 
     return true;
 }
@@ -165,10 +168,10 @@ bool SenseKitForceSensor::getRawValues(uint16_t* rawForce) {
 /**
  * @brief requests the raw force reading (analog value) from the device
  *
- * @return raw force reading, or RawForceFailed if the request fails
+ * @return zero-offset-adjusted amplifier reading in volts, or RawForceFailed if the request fails
  */
-uint16_t SenseKitForceSensor::getRawForce(void) {
-    uint16_t rawForce = RawForceFailed;
+float SenseKitForceSensor::getRawForce(void) {
+    float rawForce = RawForceFailed;
 
     bool success = this->getRawValues(&rawForce);
 
@@ -177,4 +180,96 @@ uint16_t SenseKitForceSensor::getRawForce(void) {
     }
 
     return rawForce;
+}
+
+/**
+ * @brief requests the calibration values currently used by the board
+ *
+ * @param values    will be filled with the current calibration values
+ * @return true if the request and read completed successfully; false if values is invalid or the request, read, or decode fails
+ */
+bool SenseKitForceSensor::getCalibrationValues(CalibrationValues* values) {
+    if (values == nullptr) {
+        return false;
+    }
+
+    *values = CalibrationValues{};
+
+    uint8_t buffer[CalibrationDataBytes];
+    size_t numOfBytesRead = 0;
+    bool success = this->requestData(SenseKitProtocolGetCalibrationValues, CalibrationDataBytes, buffer, sizeof(buffer), &numOfBytesRead);
+
+    if ((success == false) || (numOfBytesRead != CalibrationDataBytes)) {
+        return false;
+    }
+
+    success = readFloatLittleEndian(&buffer[0], &values->slopeNPerV);
+    success = success && readFloatLittleEndian(&buffer[4], &values->offsetN);
+    success = success && readFloatLittleEndian(&buffer[8], &values->zeroReferenceV);
+
+    if (success == false) {
+        *values = CalibrationValues{};
+        return false;
+    }
+
+    if ((buffer[12] != 0x00) && (buffer[12] != 0x01)) {
+        *values = CalibrationValues{};
+        return false;
+    }
+
+    values->isSpanCalibrationValid = (buffer[12] == 0x01);
+    return true;
+}
+
+/**
+ * @brief requests zero calibration with the sensor unloaded and stationary
+ *
+ * @return true if the request was written successfully; false if the write fails
+ */
+bool SenseKitForceSensor::performZeroCalibration(void) {
+    return this->requestOperation(PerformZeroCalibrationOperation);
+}
+
+/**
+ * @brief requests span calibration using a steadily applied known force
+ *
+ * @param knownForceN    known applied force in newtons; must be finite and greater than zero
+ * @return true if the request was written successfully; false if knownForceN is invalid or the write fails
+ */
+bool SenseKitForceSensor::performSpanCalibration(float knownForceN) {
+    if ((!isfinite(knownForceN)) || (knownForceN <= 0.0f)) {
+        return false;
+    }
+
+    uint8_t payload[6] = { SenseKitProtocolRequestOperation, PerformSpanCalibrationOperation, 0, 0, 0, 0 };
+
+    if (writeFloatLittleEndian(knownForceN, &payload[2]) == false) {
+        return false;
+    }
+
+    return this->writeBytes(payload, sizeof(payload));
+}
+
+/**
+ * @brief sets externally saved calibration values for the board to use
+ *
+ * @param values    calibration values to apply; all float fields must be finite
+ * @return true if the request was written successfully; false if values are invalid or the write fails
+ */
+bool SenseKitForceSensor::setCalibrationValues(const CalibrationValues& values) {
+    if ((!isfinite(values.slopeNPerV)) || (!isfinite(values.offsetN)) || (!isfinite(values.zeroReferenceV))) {
+        return false;
+    }
+
+    uint8_t payload[15] = { SenseKitProtocolRequestOperation, SetCalibrationValuesOperation };
+    bool success = writeFloatLittleEndian(values.slopeNPerV, &payload[2]);
+    success = success && writeFloatLittleEndian(values.offsetN, &payload[6]);
+    success = success && writeFloatLittleEndian(values.zeroReferenceV, &payload[10]);
+
+    if (success == false) {
+        return false;
+    }
+
+    payload[14] = values.isSpanCalibrationValid ? 0x01 : 0x00;
+    return this->writeBytes(payload, sizeof(payload));
 }

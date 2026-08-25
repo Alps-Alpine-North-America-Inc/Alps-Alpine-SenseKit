@@ -302,6 +302,29 @@ bool SenseKitBoard::readUint16LittleEndian(const uint8_t* buffer, uint16_t* valu
 }
 
 /**
+ * @brief writes a float to a buffer in little-endian IEEE 754 format
+ *
+ * @param value     value to encode
+ * @param buffer    buffer containing at least 4 bytes
+ * @return true if the value was encoded successfully; false if buffer is invalid or size of float isn't 4 bytes
+ */
+bool SenseKitBoard::writeFloatLittleEndian(float value, uint8_t* buffer) {
+    if ((buffer == nullptr) || (sizeof(float) != sizeof(uint32_t))) {
+        return false;
+    }
+
+    uint32_t rawValue = 0;
+    memcpy(&rawValue, &value, sizeof(rawValue));
+
+    buffer[0] = (uint8_t)(rawValue & 0xFF);
+    buffer[1] = (uint8_t)((rawValue >> 8) & 0xFF);
+    buffer[2] = (uint8_t)((rawValue >> 16) & 0xFF);
+    buffer[3] = (uint8_t)((rawValue >> 24) & 0xFF);
+
+    return true;
+}
+
+/**
  * @brief writes data to I2C device at address given in constructor
  *
  * @param buffer        uint8_t array of data to write
