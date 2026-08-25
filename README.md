@@ -6,7 +6,7 @@ Supported boards:
 
 - Alps Alpine Dual Switching Magnetic Sensor Board (Qwiic)
 - Alps Alpine Force Sensor Board (Qwiic)
-- Alps Alpine Resistive Position Sensor Board (Qwiic), Variant A and Variant B
+- Alps Alpine Resistive Position Sensor Board (Qwiic), RDC9 and RD6
 - Alps Alpine ThumbPointer HMI Board (Qwiic)
 
 ## Installation
@@ -58,8 +58,8 @@ Each board supports four addresses selected by its A0 and A1 address pins.
 | --- | ---: | --- |
 | Dual Switching Magnetic Sensor | `0x20` | `0x21`, `0x22`, `0x23` |
 | Force Sensor | `0x74` | `0x75`, `0x76`, `0x77` |
-| Resistive Position Sensor Variant A | `0x5C` | `0x5D`, `0x5E`, `0x5F` |
-| Resistive Position Sensor Variant B | `0x58` | `0x59`, `0x5A`, `0x5B` |
+| Resistive Position Sensor RDC9 | `0x5C` | `0x5D`, `0x5E`, `0x5F` |
+| Resistive Position Sensor RD6 | `0x58` | `0x59`, `0x5A`, `0x5B` |
 | ThumbPointer HMI | `0x62` | `0x63`, `0x64`, `0x65` |
 
 Pass the desired address enum to a constructor when the board is not using its default address. For example:
@@ -82,20 +82,23 @@ Use `SenseKitDualSwitchingMagneticSensor`.
 Use `SenseKitForceSensor`.
 
 - `getFormattedValues()` returns force in newtons as a `float`.
-- `getRawValues()` returns the amplified differential analog reading as a 12-bit value from `0` to `4095`.
+- `getRawValues()` returns the amplified differential analog reading as a `float` in volts, with the current zero-calibration offset already applied.
+- `performZeroCalibration()` establishes an unloaded baseline and clears span calibration. `performSpanCalibration(knownForceN)` establishes the force scale using a known, steady force in newtons. Wait for `getDataReady()` after either operation.
+- `getCalibrationValues()` reads the slope, intercept, zero reference, and span-calibration validity flag. `setCalibrationValues()` reapplies externally saved values after power-up; calibration values are not stored in flash.
+- For a known calibration mass, convert grams to the force required by `performSpanCalibration()` with `newtons = grams * 0.00980665`. The application note recommends a calibration load of about 714 g to 1020 g (7 N to 10 N). See `ForceSensorCalibration` for an interactive workflow.
 
 ### Resistive Position Sensor
 
 Use `SenseKitResistivePositionSensor` and specify its population variant. The constructor selects the correct default I2C address for that variant.
 
 ```cpp
-SenseKitResistivePositionSensor variantA(SenseKitResistivePositionSensor::VariantA);
-SenseKitResistivePositionSensor variantB(SenseKitResistivePositionSensor::VariantB);
+SenseKitResistivePositionSensor rdc9(SenseKitResistivePositionSensor::RDC9);
+SenseKitResistivePositionSensor rd6(SenseKitResistivePositionSensor::RD6);
 ```
 
-- `getFormattedValues()` returns the angle in degrees: Variant A supports `0` to `260` degrees; Variant B supports `0` to `320` degrees.
+- `getFormattedValues()` returns the angle in degrees: RDC9 supports `0` to `260` degrees; RD6 supports `0` to `320` degrees.
 - `getRawValues()` returns the 12-bit analog position reading from `0` to `4095`.
-- To calculate an angle from raw data, use `raw / 4095.0 * 260.0` for Variant A, or `raw / 4095.0 * 320.0` for Variant B. Values outside the component's normal travel may be unexpected.
+- To calculate an angle from raw data, use `raw / 4095.0 * 260.0` for RDC9, or `raw / 4095.0 * 320.0` for RD6. Values outside the component's normal travel may be unexpected.
 
 ### ThumbPointer HMI
 
@@ -113,10 +116,22 @@ The following ready-to-upload examples are included. They use `Serial` at 9600 b
 | --- | --- |
 | [DualSwitchingMagneticSensor](examples/DualSwitchingMagneticSensor/DualSwitchingMagneticSensor.ino) | Formatted pole detection and raw active-low switches |
 | [ForceSensor](examples/ForceSensor/ForceSensor.ino) | Force in newtons and raw amplifier reading |
-| [ResistivePositionSensorVariantA](examples/ResistivePositionSensorVariantA/ResistivePositionSensorVariantA.ino) | Variant A angle and raw-position conversion |
-| [ResistivePositionSensorVariantB](examples/ResistivePositionSensorVariantB/ResistivePositionSensorVariantB.ino) | Variant B angle and raw-position conversion |
+| [ForceSensorCalibration](examples/ForceSensorCalibration/ForceSensorCalibration.ino) | Interactive zero and span calibration using a mass entered in grams |
+| [ResistivePositionSensorRDC9](examples/ResistivePositionSensorRDC9/ResistivePositionSensorRDC9.ino) | RDC9 angle and raw-position conversion |
+| [ResistivePositionSensorRD6](examples/ResistivePositionSensorRD6/ResistivePositionSensorRD6.ino) | RD6 angle and raw-position conversion |
 | [ThumbPointer](examples/ThumbPointer/ThumbPointer.ino) | Formatted positions, switch state, and raw pin readings |
 | [ThumbPointerCalibration](examples/ThumbPointerCalibration/ThumbPointerCalibration.ino) | Center calibration and formatted positions |
+
+## Hookup guides
+
+These standalone guides follow the familiar Qwiic hookup-guide flow: materials, hardware setup, software, example code, troubleshooting, and further resources.
+
+| Board | Guide |
+| --- | --- |
+| Dual Switching Magnetic Sensor | [Hookup guide](docs/dual-switching-magnetic-sensor-hookup-guide.md) |
+| Force Sensor | [Hookup guide](docs/force-sensor-hookup-guide.md) |
+| Resistive Position Sensor | [Hookup guide](docs/resistive-position-sensor-hookup-guide.md) |
+| ThumbPointer HMI | [Hookup guide](docs/thumbpointer-hookup-guide.md) |
 
 ## Base-board methods
 

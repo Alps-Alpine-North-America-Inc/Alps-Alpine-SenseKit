@@ -50,7 +50,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(SensorVariant variant, TwoWire& wire)
     : SenseKitResistivePositionSensor(variant,
-                                      (variant == VariantA) ? VariantADefaultI2CAddress : VariantBDefaultI2CAddress,
+                                      (variant == RDC9) ? RDC9DefaultI2CAddress : RD6DefaultI2CAddress,
                                       wire)
 {
 }
@@ -81,11 +81,11 @@ bool SenseKitResistivePositionSensor::isConnected(void) {
         return false;
     }
 
-    if (this->_variant == VariantA) {
-        return (deviceID == VariantADeviceID);
+    if (this->_variant == RDC9) {
+        return (deviceID == RDC9DeviceID);
     }
 
-    return (deviceID == VariantBDeviceID);
+    return (deviceID == RD6DeviceID);
 }
 
 /**

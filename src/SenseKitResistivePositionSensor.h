@@ -56,23 +56,23 @@ class SenseKitResistivePositionSensor : public SenseKitBoard {
 public:
 
     enum SensorVariant : uint8_t {
-        VariantA = 1,
-        VariantB = 2
+        RDC9 = 1,
+        RD6  = 2
     };
 
     enum I2CAddress : uint8_t {
-        VariantBDefaultI2CAddress    = 0x58,
-        VariantBAlternateI2CAddress1 = 0x59,
-        VariantBAlternateI2CAddress2 = 0x5A,
-        VariantBAlternateI2CAddress3 = 0x5B,
-        VariantADefaultI2CAddress    = 0x5C,
-        VariantAAlternateI2CAddress1 = 0x5D,
-        VariantAAlternateI2CAddress2 = 0x5E,
-        VariantAAlternateI2CAddress3 = 0x5F
+        RD6DefaultI2CAddress    = 0x58,
+        RD6AlternateI2CAddress1 = 0x59,
+        RD6AlternateI2CAddress2 = 0x5A,
+        RD6AlternateI2CAddress3 = 0x5B,
+        RDC9DefaultI2CAddress    = 0x5C,
+        RDC9AlternateI2CAddress1 = 0x5D,
+        RDC9AlternateI2CAddress2 = 0x5E,
+        RDC9AlternateI2CAddress3 = 0x5F
     };
 
-    static constexpr uint8_t  VariantADeviceID           = 0x06;
-    static constexpr uint8_t  VariantBDeviceID           = 0x0B;
+    static constexpr uint8_t  RDC9DeviceID               = 0x06;
+    static constexpr uint8_t  RD6DeviceID                = 0x0B;
     static constexpr size_t   FormattedDataBytes         = 2;
     static constexpr size_t   RawDataBytes               = 2;
     static constexpr uint16_t AngleReadFailed            = 0xFFFF;
@@ -121,7 +121,7 @@ public:
      * @brief requests formatted resistive position sensor values from the device
      *
      * @param angleDegrees  will be filled with the angle position reading in degrees, or AngleReadFailed if the method fails
-     *                      Variant A reports 0 to 260 degrees and Variant B reports 0 to 320 degrees
+     *                      RDC9 reports 0 to 260 degrees and RD6 reports 0 to 320 degrees
      * @return true if the request and read completed successfully; false if angleDegrees is invalid or the request, read, or decode fails
      */
     bool getFormattedValues(uint16_t* angleDegrees);
@@ -129,7 +129,7 @@ public:
     /**
      * @brief requests the angle position reading from the device
      *
-     * @return angle position reading in degrees, or AngleReadFailed if the request fails. Variant A reports 0 to 260 degrees and Variant B reports 0 to 320 degrees
+     * @return angle position reading in degrees, or AngleReadFailed if the request fails. RDC9 reports 0 to 260 degrees and RD6 reports 0 to 320 degrees
      */
     uint16_t getAngle(void);
 

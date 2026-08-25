@@ -1,8 +1,8 @@
 /*
 
-    ResistivePositionSensorVariantB.ino
+    ResistivePositionSensorRDC9.ino
 
-    Example for reading formatted and raw values from the Variant B Resistive Position Sensor.
+    Example for reading formatted and raw values from the RDC9 Resistive Position Sensor.
 
     Created 23 July 2026
     By Stone Maguire
@@ -37,7 +37,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <AlpsAlpineSenseKit.h>
 
-SenseKitResistivePositionSensor sensor(SenseKitResistivePositionSensor::VariantB);
+SenseKitResistivePositionSensor sensor(SenseKitResistivePositionSensor::RDC9);
 
 void setup() {
   Serial.begin(9600);
@@ -46,7 +46,7 @@ void setup() {
   sensor.begin();
 
   if (!sensor.isConnected()) {
-    Serial.println("Resistive Position Sensor Variant B not found.");
+    Serial.println("Resistive Position Sensor RDC9 not found.");
     while (true) {}
   }
 }
@@ -54,16 +54,16 @@ void setup() {
 void loop() {
   uint16_t angleDegrees;
   if (sensor.getFormattedValues(&angleDegrees)) {
-    // The formatted value is the board's angle calculation, from 0 to 320 degrees.
+    // The formatted value is the board's angle calculation, from 0 to 260 degrees.
     Serial.print("Formatted angle (degrees): ");
     Serial.println(angleDegrees);
   }
 
   uint16_t rawPosition;
   if (sensor.getRawValues(&rawPosition)) {
-    // Raw position is the sensor output ADC reading (0-4095). For Variant B,
-    // approximate degrees yourself with: rawPosition / 4095.0 * 320.0.
-    float calculatedAngle = rawPosition / 4095.0f * 320.0f;
+    // Raw position is the sensor output ADC reading (0-4095). For RDC9,
+    // approximate degrees yourself with: rawPosition / 4095.0 * 260.0.
+    float calculatedAngle = rawPosition / 4095.0f * 260.0f;
     Serial.print("Raw position (0-4095): ");
     Serial.print(rawPosition);
     Serial.print(", calculated angle: ");
