@@ -37,7 +37,17 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <AlpsAlpineSenseKit.h>
 #include <math.h>
 
+/**
+ *
+ * These boards use Wire1 for the on-board Qwiic connect port
+ *
+ *
+ */
+#if defined(ARDUINO_UNOR4_WIFI) || defined(ARDUINO_NANO_R4) || defined(ARDUINO_UNO_Q)
+SenseKitForceSensor sensor(SenseKitForceSensor::DefaultI2CAddress, Wire1);
+#else
 SenseKitForceSensor sensor;
+#endif
 
 static constexpr float GramsToNewtons = 0.00980665f;
 
