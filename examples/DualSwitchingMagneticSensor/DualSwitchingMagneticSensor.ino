@@ -52,6 +52,9 @@ void setup() {
 }
 
 void loop() {
+  Serial.println();
+  Serial.println("--- Magnetic Sensor Reading ---");
+
   SenseKitDualSwitchingMagneticSensor::DetectedMagneticPole pole;
   if (sensor.getFormattedValues(&pole)) {
     // The formatted value combines the switch outputs into one pole result.
@@ -64,6 +67,8 @@ void loop() {
     }
   }
 
+  // Separate the formatted result from the raw switch-state group.
+  Serial.println();
   SenseKitDualSwitchingMagneticSensor::RawValues raw;
   if (sensor.getRawValues(&raw)) {
     // The application notes define both raw switch outputs as active-low:
@@ -74,5 +79,6 @@ void loop() {
     Serial.println(raw.northSwitchDetection == sensor.SwitchDetected ? "detected" : "not detected");
   }
 
+  Serial.println("--------------------------------");
   delay(500);
 }

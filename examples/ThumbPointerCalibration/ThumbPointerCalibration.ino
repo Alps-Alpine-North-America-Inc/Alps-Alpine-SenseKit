@@ -67,6 +67,9 @@ void setup() {
 }
 
 void loop() {
+  Serial.println();
+  Serial.println("--- Calibrated ThumbPointer Reading ---");
+
   SenseKitThumbPointer::FormattedValues formatted;
 
   if (thumbPointer.getFormattedValues(&formatted)) {
@@ -76,5 +79,6 @@ void loop() {
     Serial.println(formatted.formattedYAxis, 3);
   }
 
+  Serial.println("----------------------------------------");
   delay(500);
 }

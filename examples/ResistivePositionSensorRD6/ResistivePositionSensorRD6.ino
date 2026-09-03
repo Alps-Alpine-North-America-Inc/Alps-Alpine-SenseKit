@@ -52,6 +52,9 @@ void setup() {
 }
 
 void loop() {
+  Serial.println();
+  Serial.println("--- RD6 Position Reading ---");
+
   uint16_t angleDegrees;
   if (sensor.getFormattedValues(&angleDegrees)) {
     // The formatted value is the board's angle calculation, from 0 to 320 degrees.
@@ -59,6 +62,8 @@ void loop() {
     Serial.println(angleDegrees);
   }
 
+  // Separate the formatted angle from the raw position conversion.
+  Serial.println();
   uint16_t rawPosition;
   if (sensor.getRawValues(&rawPosition)) {
     // Raw position is the sensor output ADC reading (0-4095). For RD6,
@@ -70,5 +75,6 @@ void loop() {
     Serial.println(calculatedAngle, 1);
   }
 
+  Serial.println("----------------------------");
   delay(500);
 }

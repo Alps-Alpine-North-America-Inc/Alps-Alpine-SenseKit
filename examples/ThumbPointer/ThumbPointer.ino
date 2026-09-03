@@ -52,6 +52,9 @@ void setup() {
 }
 
 void loop() {
+  Serial.println();
+  Serial.println("--- ThumbPointer Reading ---");
+
   SenseKitThumbPointer::FormattedValues formatted;
   if (thumbPointer.getFormattedValues(&formatted)) {
     // Formatted X and Y are normalized: -1 to 1, with 0 at the center.
@@ -63,6 +66,8 @@ void loop() {
     Serial.println(formatted.switchPressed == thumbPointer.SwitchPressed ? "yes" : "no");
   }
 
+  // Separate normalized, formatted values from raw pin readings.
+  Serial.println();
   SenseKitThumbPointer::RawValues raw;
   if (thumbPointer.getRawValues(&raw)) {
     // X and Y are 12-bit analog pin readings (0-4095). The raw switch is
@@ -75,5 +80,6 @@ void loop() {
     Serial.println(raw.rawSwitchPressed == 0 ? "pressed" : "not pressed");
   }
 
+  Serial.println("----------------------------");
   delay(500);
 }

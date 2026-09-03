@@ -52,6 +52,9 @@ void setup() {
 }
 
 void loop() {
+  Serial.println();
+  Serial.println("--- Force Sensor Reading ---");
+
   float forceN;
   if (sensor.getFormattedValues(&forceN)) {
     // This is the board's calibrated force value, in newtons.
@@ -59,6 +62,8 @@ void loop() {
     Serial.println(forceN, 3);
   }
 
+  // Separate the formatted force from the raw amplifier value.
+  Serial.println();
   float rawForceVoltageV;
   if (sensor.getRawValues(&rawForceVoltageV)) {
     // Raw force is the amplified differential analog reading from the board,
@@ -67,5 +72,6 @@ void loop() {
     Serial.println(rawForceVoltageV, 6);
   }
 
+  Serial.println("----------------------------");
   delay(500);
 }
