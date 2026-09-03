@@ -48,6 +48,15 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * @brief constructor
  *
  */
+SenseKitDualSwitchingMagneticSensor::SenseKitDualSwitchingMagneticSensor(TwoWire& wire)
+    : SenseKitDualSwitchingMagneticSensor(wire, DefaultI2CAddress)
+{
+}
+
+/**
+ * @brief constructor
+ *
+ */
 SenseKitDualSwitchingMagneticSensor::SenseKitDualSwitchingMagneticSensor(TwoWire& wire, I2CAddress i2cAddress)
     : SenseKitBoard(wire, (uint8_t)i2cAddress)
 {

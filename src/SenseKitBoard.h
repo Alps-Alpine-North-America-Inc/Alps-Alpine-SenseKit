@@ -65,6 +65,14 @@ public:
      * @brief constructor
      *
      */
+    SenseKitBoard(uint8_t i2cAddress);
+
+    /**
+     * @brief constructor
+     *
+     * @param wire I2C bus instance to use.
+     * @param i2cAddress I2C address of the board.
+     */
     SenseKitBoard(TwoWire& wire, uint8_t i2cAddress);
 
     /**

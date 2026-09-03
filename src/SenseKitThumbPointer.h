@@ -89,7 +89,15 @@ public:
      * @brief constructor
      *
      */
-    SenseKitThumbPointer(TwoWire& wire = Wire, I2CAddress i2cAddress = DefaultI2CAddress);
+    SenseKitThumbPointer(TwoWire& wire = Wire);
+
+    /**
+     * @brief constructor
+     *
+     * @param wire I2C bus instance to use.
+     * @param i2cAddress I2C address of the board.
+     */
+    SenseKitThumbPointer(TwoWire& wire, I2CAddress i2cAddress);
 
     /**
      * @brief destroy the SenseKitThumbPointer object

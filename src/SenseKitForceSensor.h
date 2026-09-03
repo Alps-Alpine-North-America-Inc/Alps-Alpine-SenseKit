@@ -85,7 +85,15 @@ public:
      * @brief constructor
      *
      */
-    SenseKitForceSensor(TwoWire& wire = Wire, I2CAddress i2cAddress = DefaultI2CAddress);
+    SenseKitForceSensor(TwoWire& wire = Wire);
+
+    /**
+     * @brief constructor
+     *
+     * @param wire I2C bus instance to use.
+     * @param i2cAddress I2C address of the board.
+     */
+    SenseKitForceSensor(TwoWire& wire, I2CAddress i2cAddress);
 
     /**
      * @brief destroy the SenseKitForceSensor object
