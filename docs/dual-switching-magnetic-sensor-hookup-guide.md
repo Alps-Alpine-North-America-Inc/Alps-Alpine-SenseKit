@@ -75,7 +75,7 @@ To select a non-default address or I2C bus, pass them to the constructor:
 
 ```cpp
 SenseKitDualSwitchingMagneticSensor sensor(
-  SenseKitDualSwitchingMagneticSensor::AlternateI2CAddress1, Wire1);
+  Wire1, SenseKitDualSwitchingMagneticSensor::AlternateI2CAddress1);
 ```
 
 ## Troubleshooting

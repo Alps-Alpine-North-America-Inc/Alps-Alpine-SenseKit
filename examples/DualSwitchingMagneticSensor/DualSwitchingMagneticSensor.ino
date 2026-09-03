@@ -44,7 +44,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *
  */
 #if defined(ARDUINO_UNOR4_WIFI) || defined(ARDUINO_NANO_R4) || defined(ARDUINO_UNO_Q)
-SenseKitDualSwitchingMagneticSensor sensor(SenseKitDualSwitchingMagneticSensor::DefaultI2CAddress, Wire1);
+SenseKitDualSwitchingMagneticSensor sensor(Wire1);
 #else
 SenseKitDualSwitchingMagneticSensor sensor;
 #endif

@@ -50,8 +50,8 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(SensorVariant variant, TwoWire& wire)
     : SenseKitResistivePositionSensor(variant,
-                                      (variant == RDC9) ? RDC9DefaultI2CAddress : RD6DefaultI2CAddress,
-                                      wire)
+                                      wire,
+                                      (variant == RDC9) ? RDC9DefaultI2CAddress : RD6DefaultI2CAddress)
 {
 }
 
@@ -60,9 +60,9 @@ SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(SensorVariant v
  *
  */
 SenseKitResistivePositionSensor::SenseKitResistivePositionSensor(SensorVariant variant,
-                                                                 I2CAddress i2cAddress,
-                                                                 TwoWire& wire)
-    : SenseKitBoard((uint8_t)i2cAddress, wire),
+                                                                 TwoWire& wire,
+                                                                 I2CAddress i2cAddress)
+    : SenseKitBoard(wire, (uint8_t)i2cAddress),
       _variant(variant)
 {
 }

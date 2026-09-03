@@ -65,7 +65,7 @@ public:
      * @brief constructor
      *
      */
-    SenseKitBoard(uint8_t i2cAddress, TwoWire& wire = Wire);
+    SenseKitBoard(TwoWire& wire, uint8_t i2cAddress);
 
     /**
      * @brief destroy the SenseKitBoard object

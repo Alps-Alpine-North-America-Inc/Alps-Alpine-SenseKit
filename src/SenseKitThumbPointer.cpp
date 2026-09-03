@@ -48,8 +48,8 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * @brief constructor
  *
  */
-SenseKitThumbPointer::SenseKitThumbPointer(I2CAddress i2cAddress, TwoWire& wire)
-    : SenseKitBoard((uint8_t)i2cAddress, wire)
+SenseKitThumbPointer::SenseKitThumbPointer(TwoWire& wire, I2CAddress i2cAddress)
+    : SenseKitBoard(wire, (uint8_t)i2cAddress)
 {
 }
 

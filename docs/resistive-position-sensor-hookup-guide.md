@@ -58,6 +58,7 @@ For RD6, construct the class with `SenseKitResistivePositionSensor::RD6` instead
 ```cpp
 SenseKitResistivePositionSensor sensor(
   SenseKitResistivePositionSensor::RD6,
+  Wire,
   SenseKitResistivePositionSensor::RD6AlternateI2CAddress1);
 ```
 

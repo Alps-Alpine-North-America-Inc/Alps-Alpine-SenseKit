@@ -89,7 +89,7 @@ public:
      * @brief constructor
      *
      */
-    SenseKitThumbPointer(I2CAddress i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
+    SenseKitThumbPointer(TwoWire& wire = Wire, I2CAddress i2cAddress = DefaultI2CAddress);
 
     /**
      * @brief destroy the SenseKitThumbPointer object

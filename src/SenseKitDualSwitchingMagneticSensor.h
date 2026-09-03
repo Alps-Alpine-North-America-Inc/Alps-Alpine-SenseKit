@@ -90,7 +90,7 @@ public:
      * @brief constructor
      *
      */
-    SenseKitDualSwitchingMagneticSensor(I2CAddress i2cAddress = DefaultI2CAddress, TwoWire& wire = Wire);
+    SenseKitDualSwitchingMagneticSensor(TwoWire& wire = Wire, I2CAddress i2cAddress = DefaultI2CAddress);
 
     /**
      * @brief destroy the SenseKitDualSwitchingMagneticSensor object

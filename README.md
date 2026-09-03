@@ -62,10 +62,10 @@ Each board supports four addresses selected by its A0 and A1 address pins.
 | Resistive Position Sensor RD6 | `0x58` | `0x59`, `0x5A`, `0x5B` |
 | ThumbPointer HMI | `0x62` | `0x63`, `0x64`, `0x65` |
 
-Pass the desired address enum to a constructor when the board is not using its default address. For example:
+Pass the I2C bus first and the desired address enum second when the board is not using its default address. For example:
 
 ```cpp
-SenseKitForceSensor sensor(SenseKitForceSensor::AlternateI2CAddress1);
+SenseKitForceSensor sensor(Wire, SenseKitForceSensor::AlternateI2CAddress1);
 ```
 
 ## Sensor APIs and data formats

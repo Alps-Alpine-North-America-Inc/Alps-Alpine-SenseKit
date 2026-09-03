@@ -51,7 +51,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * @brief constructor
  *
  */
-SenseKitBoard::SenseKitBoard(uint8_t i2cAddress, TwoWire& wire)
+SenseKitBoard::SenseKitBoard(TwoWire& wire, uint8_t i2cAddress)
     : _i2cAddress(i2cAddress),
       _wire(&wire)
 {

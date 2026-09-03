@@ -90,12 +90,12 @@ public:
      * @brief constructor
      *
      * @param variant expected board population variant.
-     * @param i2cAddress I2C address of the board.
      * @param wire I2C bus instance to use.
+     * @param i2cAddress I2C address of the board.
      */
     SenseKitResistivePositionSensor(SensorVariant variant,
-                                    I2CAddress i2cAddress,
-                                    TwoWire& wire = Wire);
+                                    TwoWire& wire,
+                                    I2CAddress i2cAddress);
 
     /**
      * @brief destroy the SenseKitResistivePositionSensor object

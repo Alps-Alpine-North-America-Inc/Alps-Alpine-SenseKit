@@ -44,9 +44,7 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *
  */
 #if defined(ARDUINO_UNOR4_WIFI) || defined(ARDUINO_NANO_R4) || defined(ARDUINO_UNO_Q)
-SenseKitResistivePositionSensor sensor(SenseKitResistivePositionSensor::RD6,
-                                       SenseKitResistivePositionSensor::RD6DefaultI2CAddress,
-                                       Wire1);
+SenseKitResistivePositionSensor sensor(SenseKitResistivePositionSensor::RD6, Wire1);
 #else
 SenseKitResistivePositionSensor sensor(SenseKitResistivePositionSensor::RD6);
 #endif
