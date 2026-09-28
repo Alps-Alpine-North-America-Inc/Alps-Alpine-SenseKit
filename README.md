@@ -1,92 +1,149 @@
 # Alps Alpine SenseKit
 
+Arduino library for Alps Alpine Qwiic Connect sensor and HMI boards. It provides a small, typed API for reading board-formatted values and the raw component readings over I2C.
 
+Supported boards:
 
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin http://172.17.77.166/nbd-sw/evk-projects/alps-alpine-sensekit.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](http://172.17.77.166/nbd-sw/evk-projects/alps-alpine-sensekit/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- Alps Alpine Dual Switching Magnetic Sensor Board (Qwiic)
+- Alps Alpine Force Sensor Board (Qwiic)
+- Alps Alpine Resistive Position Sensor Board (Qwiic), RDC9 and RD6
+- Alps Alpine ThumbPointer HMI Board (Qwiic)
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Install this repository as an Arduino library, then include the umbrella header in a sketch:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```cpp
+#include <AlpsAlpineSenseKit.h>
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Connect the board to the I2C bus. Qwiic boards use the standard `Wire` bus by default. Each sensor constructor also accepts a `TwoWire` instance when a different I2C bus is required.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Basic use
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Create the class for the connected board, call `begin()`, and confirm the expected board is connected before reading values.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```cpp
+#include <AlpsAlpineSenseKit.h>
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+SenseKitForceSensor sensor;
+
+void setup() {
+  Serial.begin(9600);
+  delay(1000);
+  sensor.begin();
+
+  if (!sensor.isConnected()) {
+    Serial.println("Force Sensor not found.");
+    while (true) {}
+  }
+}
+
+void loop() {
+  float forceN;
+  if (sensor.getFormattedValues(&forceN)) {
+    Serial.println(forceN);
+  }
+  delay(500);
+}
+```
+
+The `getFormattedValues()` and `getRawValues()` methods return `true` only when the I2C request and response succeed. Check their return value before using the output parameter.
+
+## Boards and I2C addresses
+
+Each board supports four addresses selected by its A0 and A1 address pins.
+
+| Board | Default address | Alternate addresses |
+| --- | ---: | --- |
+| Dual Switching Magnetic Sensor | `0x20` | `0x21`, `0x22`, `0x23` |
+| Force Sensor | `0x74` | `0x75`, `0x76`, `0x77` |
+| Resistive Position Sensor RDC9 | `0x5C` | `0x5D`, `0x5E`, `0x5F` |
+| Resistive Position Sensor RD6 | `0x58` | `0x59`, `0x5A`, `0x5B` |
+| ThumbPointer HMI | `0x62` | `0x63`, `0x64`, `0x65` |
+
+Pass the I2C bus first and the desired address enum second when the board is not using its default address. For example:
+
+```cpp
+SenseKitForceSensor sensor(Wire, SenseKitForceSensor::AlternateI2CAddress1);
+```
+
+## Sensor APIs and data formats
+
+### Dual Switching Magnetic Sensor
+
+Use `SenseKitDualSwitchingMagneticSensor`.
+
+- `getFormattedValues()` returns one of `NoPoleDetected`, `SouthPoleDetected`, or `NorthPoleDetected`.
+- `getRawValues()` returns the South and North switch outputs. Both switches are active-low: `0` means the relevant pole is detected and `1` means it is not detected.
+
+### Force Sensor
+
+Use `SenseKitForceSensor`.
+
+- `getFormattedValues()` returns force in newtons as a `float`.
+- `getRawValues()` returns the amplified differential analog reading as a `float` in volts, with the current zero-calibration offset already applied.
+- `performZeroCalibration()` establishes an unloaded baseline and clears span calibration. `performSpanCalibration(knownForceN)` establishes the force scale using a known, steady force in newtons. Wait for `getDataReady()` after either operation.
+- `getCalibrationValues()` reads the slope, intercept, zero reference, and span-calibration validity flag. `setCalibrationValues()` reapplies externally saved values after power-up; calibration values are not stored in flash.
+- For a known calibration mass, convert grams to the force required by `performSpanCalibration()` with `newtons = grams * 0.00980665`. The application note recommends a calibration load of about 714 g to 1020 g (7 N to 10 N). See `ForceSensorCalibration` for an interactive workflow.
+
+### Resistive Position Sensor
+
+Use `SenseKitResistivePositionSensor` and specify its population variant. The constructor selects the correct default I2C address for that variant.
+
+```cpp
+SenseKitResistivePositionSensor rdc9(SenseKitResistivePositionSensor::RDC9);
+SenseKitResistivePositionSensor rd6(SenseKitResistivePositionSensor::RD6);
+```
+
+- `getFormattedValues()` returns the angle in degrees: RDC9 supports `0` to `260` degrees; RD6 supports `0` to `320` degrees.
+- `getRawValues()` returns the 12-bit analog position reading from `0` to `4095`.
+- To calculate an angle from raw data, use `raw / 4095.0 * 260.0` for RDC9, or `raw / 4095.0 * 320.0` for RD6. Values outside the component's normal travel may be unexpected.
+
+### ThumbPointer HMI
+
+Use `SenseKitThumbPointer`.
+
+- `getFormattedValues()` returns normalized X and Y values from `-1` to `1`, with the center at `0`, plus an active-high pressed state (`1` pressed, `0` not pressed).
+- `getRawValues()` returns raw X and Y analog readings from `0` to `4095`, plus the active-low raw switch value (`0` pressed, `1` not pressed).
+- `performBuiltInCalibration()` sets the current centered ThumbPointer position as the zero offset. Keep the control mechanically centered while requesting calibration, then wait for `getDataReady()` to report ready before requesting more data. Calibration resets at power-up.
+
+## Examples
+
+The following ready-to-upload examples are included. They use `Serial` at 9600 baud and wait one second after startup so setup messages are visible.
+
+| Example | Description |
+| --- | --- |
+| [DualSwitchingMagneticSensor](examples/DualSwitchingMagneticSensor/DualSwitchingMagneticSensor.ino) | Formatted pole detection and raw active-low switches |
+| [ForceSensor](examples/ForceSensor/ForceSensor.ino) | Force in newtons and raw amplifier reading |
+| [ForceSensorCalibration](examples/ForceSensorCalibration/ForceSensorCalibration.ino) | Interactive zero and span calibration using a mass entered in grams |
+| [ResistivePositionSensorRDC9](examples/ResistivePositionSensorRDC9/ResistivePositionSensorRDC9.ino) | RDC9 angle and raw-position conversion |
+| [ResistivePositionSensorRD6](examples/ResistivePositionSensorRD6/ResistivePositionSensorRD6.ino) | RD6 angle and raw-position conversion |
+| [ThumbPointer](examples/ThumbPointer/ThumbPointer.ino) | Formatted positions, switch state, and raw pin readings |
+| [ThumbPointerCalibration](examples/ThumbPointerCalibration/ThumbPointerCalibration.ino) | Center calibration and formatted positions |
+
+## Hookup guides
+
+These standalone guides follow the familiar Qwiic hookup-guide flow: materials, hardware setup, software, example code, troubleshooting, and further resources.
+
+| Board | Guide |
+| --- | --- |
+| Dual Switching Magnetic Sensor | [Hookup guide](docs/dual-switching-magnetic-sensor-hookup-guide.md) |
+| Force Sensor | [Hookup guide](docs/force-sensor-hookup-guide.md) |
+| Resistive Position Sensor | [Hookup guide](docs/resistive-position-sensor-hookup-guide.md) |
+| ThumbPointer HMI | [Hookup guide](docs/thumbpointer-hookup-guide.md) |
+
+## Base-board methods
+
+All sensor classes inherit from `SenseKitBoard`, which provides:
+
+- `begin()` to initialize the selected I2C bus
+- `getDataReady()` to check whether the board is ready after power-up or an operation
+- `getVersion()` to read firmware major and minor versions
+- `enterDFU()` to request DFU mode
+
+`getFormattedData()` and `getRawData()` are low-level buffer APIs. Prefer the board-specific `getFormattedValues()` and `getRawValues()` methods, which decode the returned bytes into useful types.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This library is distributed under the Alps Alpine license included in the source-file headers. Review those terms before redistribution or use.
