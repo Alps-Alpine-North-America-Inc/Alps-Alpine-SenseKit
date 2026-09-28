@@ -1,18 +1,5 @@
 /*
 
-    ThumbPointer.ino
-
-    Example for reading formatted and raw ThumbPointer values.
-
-    Created 23 July 2026
-    By Stone Maguire
-
-    https://alps-alpine-north-america-inc.github.io
-
-*/
-
-/*
-
 Copyright (c) 2026 Alps Alpine North America, Inc.
 
 This software is provided by Alps Alpine North America, Inc. ("Alps Alpine") and is being licensed, not sold. Licensee acknowledges that the Software contains copyrighted material.
@@ -32,6 +19,19 @@ FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT OF THIRD PARTY INTELLECTUA
 BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
 OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+*/
+
+/*
+
+    ThumbPointer.ino
+
+    Example for reading formatted and raw ThumbPointer values.
+
+    Created 23 July 2026
+    By Stone Maguire
+
+    https://alps-alpine-north-america-inc.github.io
 
 */
 
@@ -82,12 +82,25 @@ void loop() {
   if (thumbPointer.getRawValues(&raw)) {
     // X and Y are 12-bit analog pin readings (0-4095). The raw switch is
     // active-low: 0 is pressed and 1 is not pressed.
+    // Convert each axis from 0-4095 to the formatted -1.0 to 1.0 range.
+    float calculatedFormattedX = raw.rawXAxis / 4095.0f * 2.0f - 1.0f;
+    float calculatedFormattedY = raw.rawYAxis / 4095.0f * 2.0f - 1.0f;
+    uint8_t calculatedSwitchPressed =
+        (raw.rawSwitchPressed == 0) ? thumbPointer.SwitchPressed : thumbPointer.SwitchNotPressed;
+
     Serial.print("Raw X, Y: ");
     Serial.print(raw.rawXAxis);
     Serial.print(", ");
     Serial.print(raw.rawYAxis);
     Serial.print("; raw switch: ");
     Serial.println(raw.rawSwitchPressed == 0 ? "pressed" : "not pressed");
+
+    Serial.print("Calculated formatted X, Y: ");
+    Serial.print(calculatedFormattedX, 3);
+    Serial.print(", ");
+    Serial.print(calculatedFormattedY, 3);
+    Serial.print("; pressed: ");
+    Serial.println(calculatedSwitchPressed == thumbPointer.SwitchPressed ? "yes" : "no");
   }
 
   Serial.println("----------------------------");

@@ -1,17 +1,5 @@
 /*
 
-    ForceSensorCalibration.ino
-
-    Interactive zero and span calibration example for the Alps Alpine Force
-    Sensor Board (Qwiic).
-
-    Created 19 August 2026
-    By Stone Maguire
-
-*/
-
-/*
-
 Copyright (c) 2026 Alps Alpine North America, Inc.
 
 This software is provided by Alps Alpine North America, Inc. ("Alps Alpine") and is being licensed, not sold. Licensee acknowledges that the Software contains copyrighted material.
@@ -31,6 +19,18 @@ FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT OF THIRD PARTY INTELLECTUA
 BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
 OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+*/
+
+/*
+
+    ForceSensorCalibration.ino
+
+    Interactive zero and span calibration example for the Alps Alpine Force
+    Sensor Board (Qwiic).
+
+    Created 19 August 2026
+    By Stone Maguire
 
 */
 

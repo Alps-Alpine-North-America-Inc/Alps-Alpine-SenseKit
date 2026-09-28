@@ -1,18 +1,5 @@
 /*
 
-    ResistivePositionSensorRDC9.ino
-
-    Example for reading formatted and raw values from the RDC9 Resistive Position Sensor.
-
-    Created 23 July 2026
-    By Stone Maguire
-
-    https://alps-alpine-north-america-inc.github.io
-
-*/
-
-/*
-
 Copyright (c) 2026 Alps Alpine North America, Inc.
 
 This software is provided by Alps Alpine North America, Inc. ("Alps Alpine") and is being licensed, not sold. Licensee acknowledges that the Software contains copyrighted material.
@@ -32,6 +19,19 @@ FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT OF THIRD PARTY INTELLECTUA
 BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
 OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+*/
+
+/*
+
+    ResistivePositionSensorRDC9.ino
+
+    Example for reading formatted and raw values from the RDC9 Resistive Position Sensor.
+
+    Created 23 July 2026
+    By Stone Maguire
+
+    https://alps-alpine-north-america-inc.github.io
 
 */
 
