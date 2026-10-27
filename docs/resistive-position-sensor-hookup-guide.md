@@ -2,6 +2,8 @@
 
 ## Introduction
 
+**Note: A more interactive guide is available here: https://alps-alpine-north-america-inc.github.io/getting_started/resistive-position-sensor-module/**
+
 The Alps Alpine Resistive Position Sensor Board (Qwiic) reports angular position. It communicates over I2C through the Qwiic Connect System and is supported by the `SenseKitResistivePositionSensor` class in the Alps Alpine SenseKit Arduino library. The class supports both board populations: RDC9 reports 0–260 degrees and RD6 reports 0–320 degrees.
 
 ## Required Materials

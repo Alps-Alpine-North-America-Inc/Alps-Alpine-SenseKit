@@ -9,6 +9,17 @@ Supported boards:
 - Alps Alpine Resistive Position Sensor Board (Qwiic), RDC9 and RD6
 - Alps Alpine ThumbPointer HMI Board (Qwiic)
 
+More information is available here: https://alps-alpine-north-america-inc.github.io
+
+## Getting started guides
+
+| Board | Guide |
+| --- | --- |
+| Dual Switching Magnetic Sensor | [Getting started](https://alps-alpine-north-america-inc.github.io/getting_started/dual-magnetic-module/) |
+| Force Sensor | [Getting started](https://alps-alpine-north-america-inc.github.io/getting_started/force-sensor-module/) |
+| Resistive Position Sensor | [Getting started](https://alps-alpine-north-america-inc.github.io/getting_started/resistive-position-sensor-module/) |
+| ThumbPointer HMI | [Getting started](https://alps-alpine-north-america-inc.github.io/getting_started/thumbpointer-module/) |
+
 ## Installation
 
 Install this repository as an Arduino library, then include the umbrella header in a sketch:
@@ -122,7 +133,7 @@ The following ready-to-upload examples are included. They use `Serial` at 9600 b
 | [ThumbPointer](examples/ThumbPointer/ThumbPointer.ino) | Formatted positions, switch state, and raw pin readings |
 | [ThumbPointerCalibration](examples/ThumbPointerCalibration/ThumbPointerCalibration.ino) | Center calibration and formatted positions |
 
-## Hookup guides
+## Local hookup guides
 
 These standalone guides follow the familiar Qwiic hookup-guide flow: materials, hardware setup, software, example code, troubleshooting, and further resources.
 

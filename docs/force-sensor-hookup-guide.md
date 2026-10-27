@@ -2,6 +2,8 @@
 
 ## Introduction
 
+**Note: A more interactive guide is available here: https://alps-alpine-north-america-inc.github.io/getting_started/force-sensor-module/**
+
 The Alps Alpine Force Sensor Board (Qwiic) reports calibrated applied force in newtons and its underlying amplified differential voltage. It communicates over I2C through the Qwiic Connect System and is supported by the `SenseKitForceSensor` class in the Alps Alpine SenseKit Arduino library. The class also provides zero and span calibration controls.
 
 ## Required Materials

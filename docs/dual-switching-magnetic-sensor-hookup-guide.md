@@ -2,6 +2,8 @@
 
 ## Introduction
 
+**Note: A more interactive guide is available here: https://alps-alpine-north-america-inc.github.io/getting_started/dual-magnetic-module/**
+
 The Alps Alpine Dual Switching Magnetic Sensor Board (Qwiic) reports whether a north pole, south pole, or no pole is detected. It communicates over I2C through the Qwiic Connect System and is supported by the `SenseKitDualSwitchingMagneticSensor` class in the Alps Alpine SenseKit Arduino library.
 
 ## Required Materials

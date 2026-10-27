@@ -2,6 +2,8 @@
 
 ## Introduction
 
+**Note: A more interactive guide is available here: https://alps-alpine-north-america-inc.github.io/getting_started/thumbpointer-module/**
+
 The Alps Alpine ThumbPointer HMI Board (Qwiic) is a two-axis thumb control with an integrated push switch. It communicates over I2C through the Qwiic Connect System and is supported by the `SenseKitThumbPointer` class in the Alps Alpine SenseKit Arduino library. The class returns normalized X/Y position, switch state, raw 12-bit analog readings, and provides a center-calibration operation.
 
 ## Required Materials
